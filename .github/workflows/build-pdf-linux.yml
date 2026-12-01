@@ -10,6 +10,7 @@ on:
   #   UTC 16:00–24:00（北京 00–08 点）文件名就差一天。00:47 是「延迟为 0 也不跨天」的
   #   最早时刻；分钟取 47 是避开 :00 的整点洪峰。
   #
+  # ★ action 固定在首个 Node 24 主版本（见 uses），别跳 latest：跨大版本有 breaking change。
   # 要立刻出稿：workflow_dispatch（同参数、同结果，只是不走 cron 队列）。
   schedule:
     - cron: "47 0 * * *"        # UTC 00:47 = 北京 08:47（实测 14:52–18:51 出稿，中位 16:06）
@@ -68,7 +69,7 @@ jobs:
       versions: ${{ steps.m.outputs.versions }}
     steps:
       - name: 取代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
@@ -237,7 +238,7 @@ jobs:
     name: build ${{ matrix.version }}
     steps:
       - name: 取代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # ★ 必须显式 ref + 拉最新：默认 checkout 的是**触发时的 sha**，
           #   而 prepare 可能刚刚往 main 推了新的 version-titles.json。
@@ -248,7 +249,7 @@ jobs:
       - name: 恢复 apt 缓存（省掉每轮约 250 MB 下载）
         # ★ runner 每次全新，TeX + 字体约 250 MB / 41 包（实测最慢一轮下载 9 分钟）。
         #   缓存 .deb，命中后本地装；key 带 workflow 哈希，改包列表自动换一份。
-        uses: actions/cache@v4
+        uses: actions/cache@v5.0.1
         with:
           path: ~/apt-cache
           key: apt-${{ runner.os }}-${{ hashFiles('.github/workflows/build-pdf-linux.yml') }}
@@ -378,7 +379,7 @@ jobs:
           echo "  任一个非 0 → 就是它，看上面那几行 ! 开头的错误"
 
       - name: 装这个版本要用的 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.version }}
           # ★ check-latest：不加这个会优先用 runner 预装的旧补丁版
@@ -622,7 +623,7 @@ jobs:
 
       - name: 上传产物（artifact，保留 7 天）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pdf-${{ matrix.version }}-${{ github.run_id }}
           if-no-files-found: warn
@@ -948,7 +949,7 @@ jobs:
 
       - name: 上传构建信息
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: build-info-${{ matrix.version }}
           path: ${{ runner.temp }}/build-info-${{ matrix.version }}.json
@@ -979,7 +980,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: 取代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
@@ -987,7 +988,7 @@ jobs:
       - name: 取回各版本的构建信息
         # 全部构建都失败时这里没有 artifact —— 那也不该让本 job 变红
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: build-info-*
           path: infos
@@ -1055,7 +1056,7 @@ jobs:
     name: changelog ${{ matrix.version }}
     steps:
       - name: 取代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
@@ -1063,7 +1064,7 @@ jobs:
       - name: 恢复 apt 缓存（与 build job 同一个 key，命中就不再下载）
         # 与 build job 共用同一份缓存：包列表相同 ⇒ 哈希相同 ⇒ 先跑完的那个 job
         # 存进去，另一个直接命中（约 250 MB / 41 个包）。
-        uses: actions/cache@v4
+        uses: actions/cache@v5.0.1
         with:
           path: ~/apt-cache
           key: apt-${{ runner.os }}-${{ hashFiles('.github/workflows/build-pdf-linux.yml') }}
@@ -1136,7 +1137,7 @@ jobs:
           exit 1
 
       - name: 装构建用的 Python（Sphinx 9 + babel + blurb）
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           check-latest: true
@@ -1199,7 +1200,7 @@ jobs:
 
       - name: 上传 PDF（失败也传：已成功的版本照常发布，失败的保留上一版）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: changelog-${{ matrix.version }}
           # 只传 ASCII 名那一份（发布用）；中文原名在本轮 job 里只作对照，不重复占空间
@@ -1228,14 +1229,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: 取代码（要 ci/changelogs/frozen 里冻结的两本）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: 取回各版本的 PDF
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: changelog-*
           path: in
