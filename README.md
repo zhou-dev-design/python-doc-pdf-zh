@@ -107,7 +107,7 @@ sphinx-pdf/
 <details>
 <summary><b>到点了却没看到新产物</b></summary>
 
-先看 Actions 里有没有一条 `schedule` 运行：**有** → 还在排队或构建（见过晚 9h40 的）；**始终没有** → 被丢弃。两种情况都可以手动 Run workflow 补一次，产物与自动跑完全一样。
+先看 cron-job.org 任务详情里的执行历史和 HTTP 状态码（正常为 200）：**任务没执行** → 多半是 PAT 到期（365 天）或任务被禁用；**执行了但 Actions 没有新 run** → 按状态码排查，401/403 是 token 或仓库授权问题、404 是 URL 写错、422 是 `ref` 不对。正常触发后约 20 分钟出稿。急用 → Actions → Run workflow，产物与自动跑完全一样。
 </details>
 
 <details>
