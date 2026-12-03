@@ -1,4 +1,6 @@
 name: 构建 Python 中文文档 PDF（Linux）
+# Actions 列表里显示这个标题；事件列仍是 workflow_dispatch（外部 cron-job.org 触发），改不了。
+run-name: 定时构建 Python 中文文档 PDF
 
 # ★ 这是仓库里**唯一**的流水线（Windows 那条已于 2026-11-02 删除）。
 #   仓库是公开的 ⇒ Actions 分钟数不限，每天跑五个版本也没有额度问题。
