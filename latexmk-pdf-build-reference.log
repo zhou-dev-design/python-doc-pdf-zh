@@ -1,0 +1,859 @@
+t/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/fncychap/fncychap.sty) (./sphinx.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(./sphinxoptionshyperref.sty) (./sphinxoptionsgeometry.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/capt-of/capt-of.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(./sphinxlatexgraphics.sty) (./sphinxpackageboxes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/pict2e.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/pict2e.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/p2e-xetex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/ellipse/ellipse.sty))
+(./sphinxlatexadmonitions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/framed/framed.sty)
+(./sphinxpackagefootnote.sty)) (./sphinxlatexliterals.sty
+(/usr/share/texlive/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/alltt.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/upquote/upquote.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/needspace/needspace.sty))
+(./sphinxlatexshadowbox.sty) (./sphinxlatexcontainers.sty)
+(./sphinxhighlight.sty) (./sphinxlatextables.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tabulary/tabulary.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty))
+(./sphinxlatexnumfig.sty) (./sphinxlatexlists.sty) (./sphinxlatexindbibtoc.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/makeidx.sty))
+(./sphinxlatexstylepage.sty
+(/usr/share/texlive/texmf-dist/tex/latex/parskip/parskip.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty))
+(./sphinxlatexstyleheadings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty))
+(./sphinxlatexstyletext.sty) (./sphinxlatexobjects.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/hypcap.sty
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty))
+(./sphinxmessages.sty)
+Writing index file reference.idx
+
+Package xeCJK Warning: Fandol is being set as the default font for CJK text.
+(xeCJK)                Please make sure it has been properly installed.
+
+
+Package fontspec Warning: Font "FandolSong-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+(./reference.aux) (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(./reference.out) (./reference.out)
+
+Package fontspec Warning: Font "FandolHei-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+
+LaTeX Font Warning: Font shape `TU/FandolHei-Regular(0)/b/it' undefined
+(Font)              using `TU/FandolHei-Regular(0)/b/n' instead on input line 1
+25.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2]
+(./reference.toc [1]
+
+Package fontspec Warning: Font "FandolFang-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+[2] [3] [4]) [5] [6] [1] [2]
+Chapter 1.
+[3] [4] [5] [6]
+Chapter 2.
+[7] [8]
+
+LaTeX Font Warning: Font shape `TU/FandolFang-Regular(0)/m/it' undefined
+(Font)              using `TU/FandolFang-Regular(0)/m/n' instead on input line 
+712.
+
+[9] [10] [11]
+Missing character: There is no 〰 (U+3030) in font [FandolFang-Regular.otf]/OT:l
+anguage=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+[12] [13] [14] [15]
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+Missing character: There is no ሴ (U+1234) in font [FreeMono.otf]/OT:script=latn
+;language=dflt;!
+Missing character: There is no ሴ (U+1234) in font [FreeMono.otf]/OT:script=latn
+;language=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+[16] [17] [18] [19] [20]
+Underfull \hbox (badness 10000) in paragraph at lines 1937--1937
+[]\TU/FreeMono(0)/m/n/10 integer:      [][] \TU/FreeMono(0)/m/it/10 decinteger[
+][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 bininteger[][]  \TU
+/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 octinteger[][]  \TU/FreeMon
+o(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 hexinteger[][]  \TU/FreeMono(0)/m/n
+/10 | 
+[21] [22]
+Underfull \hbox (badness 10000) in paragraph at lines 2103--2103
+[]\TU/FreeMono(0)/m/n/10 assignment_operator:   "+="  |  "-="  |  "*="  |  "**=
+"  |  "/="  |  "//="  | 
+
+Underfull \hbox (badness 10000) in paragraph at lines 2104--2104
+[]                       \TU/FreeMono(0)/m/n/10 "&="  |  "|="  |  "^="  |  "<<=
+"  |  ">>="  |  "@="  | 
+[23] [24]
+Chapter 3.
+[25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36] [37] [38] [39]
+[40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]
+[55] [56] [57] [58] [59] [60] [61] [62]
+Chapter 4.
+[63] [64] [65] [66] [67] [68] [69] [70]
+Chapter 5.
+[71] [72] [73] [74] [75] [76] [77] [78] [79] [80]
+Chapter 6.
+[81] [82] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92]
+Underfull \hbox (badness 10000) in paragraph at lines 8989--8989
+[]\TU/FreeMono(0)/m/n/10 call:                 [][] \TU/FreeMono(0)/m/it/10 pri
+mary[][]  \TU/FreeMono(0)/m/n/10 "("  [[][] \TU/FreeMono(0)/m/it/10 argument_li
+st[][]  \TU/FreeMono(0)/m/n/10 [","]  |  [][] \TU/FreeMono(0)/m/it/10 comprehen
+sion[][]\TU/FreeMono(0)/m/n/10 ] 
+[93] [94] [95] [96] [97] [98] [99] [100]
+Underfull \hbox (badness 10000) in paragraph at lines 9666--9666
+[]\TU/FreeMono(0)/m/n/10 flexible_expression_list:  [][] \TU/FreeMono(0)/m/it/1
+0 flexible_expression[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/
+it/10 flexible_expression[][]\TU/FreeMono(0)/m/n/10 )* 
+
+Underfull \hbox (badness 10000) in paragraph at lines 9669--9669
+[]\TU/FreeMono(0)/m/n/10 yield_list:               [][] \TU/FreeMono(0)/m/it/10
+ expression_list[][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 st
+arred_expression[][]  \TU/FreeMono(0)/m/n/10 "," 
+
+Underfull \hbox (badness 7362) in paragraph at lines 9779--9782
+[]|\TU/FreeMono(0)/m/n/10 x[index]\TU/FreeSerif(0)/m/n/10 , \TU/FreeMono(0)/m/n
+/10 x[index:index] x(arguments...)\TU/FreeSerif(0)/m/n/10 , \TU/FreeMono(0)/m/n
+/10 x.
+[101] [102]
+Chapter 7.
+[103]
+Underfull \hbox (badness 10000) in paragraph at lines 9976--9976
+[]\TU/FreeMono(0)/m/n/10 assignment_stmt:  ([][] \TU/FreeMono(0)/m/it/10 target
+_list[][]  \TU/FreeMono(0)/m/n/10 "=")+  ([][] \TU/FreeMono(0)/m/it/10 starred_
+expression[][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 yield_
+[104]
+Underfull \hbox (badness 10000) in paragraph at lines 10115--10115
+[]\TU/FreeMono(0)/m/n/10 augmented_assignment_stmt:  [][] \TU/FreeMono(0)/m/it/
+10 augtarget[][]  [][] augop[][]  \TU/FreeMono(0)/m/n/10 ([][] \TU/FreeMono(0)/
+m/it/10 expression_list[][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/i
+t/10 yield_
+
+Underfull \hbox (badness 10000) in paragraph at lines 10117--10117
+[]\TU/FreeMono(0)/m/n/10 augop:                     "+="  |  "-="  |  "*="  |  
+"@="  |  "/="  |  "//="  | 
+[105] [106] [107] [108]
+Underfull \hbox (badness 10000) in paragraph at lines 10481--10481
+[]\TU/FreeMono(0)/m/n/10 import_stmt:     "import"  [][] \TU/FreeMono(0)/m/it/1
+0 module[][]  \TU/FreeMono(0)/m/n/10 ["as"  [][] \TU/FreeMono(0)/m/it/10 identi
+fier[][]\TU/FreeMono(0)/m/n/10 ]  (","  [][] \TU/FreeMono(0)/m/it/10 module[][]
+  \TU/FreeMono(0)/m/n/10 ["as" 
+
+Underfull \hbox (badness 10000) in paragraph at lines 10482--10482
+[]                 \TU/FreeMono(0)/m/n/10 |  "from"  [][] \TU/FreeMono(0)/m/it/
+10 relative_module[][]  \TU/FreeMono(0)/m/n/10 "import"  [][] \TU/FreeMono(0)/m
+/it/10 identifier[][]  \TU/FreeMono(0)/m/n/10 ["as" 
+
+Underfull \hbox (badness 10000) in paragraph at lines 10484--10484
+[]                 \TU/FreeMono(0)/m/n/10 |  "from"  [][] \TU/FreeMono(0)/m/it/
+10 relative_module[][]  \TU/FreeMono(0)/m/n/10 "import"  "("  [][] \TU/FreeMono
+(0)/m/it/10 identifier[][]  \TU/FreeMono(0)/m/n/10 ["as" 
+[109] [110] [111] [112] [113] [114]
+Chapter 8.
+[115] [116] [117] [118]
+Underfull \hbox (badness 10000) in paragraph at lines 11139--11139
+[]\TU/FreeMono(0)/m/n/10 with_stmt:          "with"  (  "("  [][] \TU/FreeMono(
+0)/m/it/10 with_stmt_contents[][]  \TU/FreeMono(0)/m/n/10 ","?  ")"  |  [][] \T
+U/FreeMono(0)/m/it/10 with_stmt_
+[119] [120] [121] [122] [123] [124] [125] [126] [127]
+Underfull \hbox (badness 10000) in paragraph at lines 12142--12142
+[]\TU/FreeMono(0)/m/n/10 funcdef:                   [[][] \TU/FreeMono(0)/m/it/
+10 decorators[][]\TU/FreeMono(0)/m/n/10 ]  "def"  [][] \TU/FreeMono(0)/m/it/10 
+funcname[][]  \TU/FreeMono(0)/m/n/10 [[][] \TU/FreeMono(0)/m/it/10 type_params[
+][]\TU/FreeMono(0)/m/n/10 ]  "(" 
+[128]
+Underfull \hbox (badness 10000) in paragraph at lines 12146--12146
+[]\TU/FreeMono(0)/m/n/10 parameter_list:            [][] \TU/FreeMono(0)/m/it/1
+0 defparameter[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/it/10 d
+efparameter[][]\TU/FreeMono(0)/m/n/10 )*  ","  "/"  ["," 
+
+Underfull \hbox (badness 10000) in paragraph at lines 12148--12148
+[]\TU/FreeMono(0)/m/n/10 parameter_list_no_posonly:  [][] \TU/FreeMono(0)/m/it/
+10 defparameter[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/it/10 
+defparameter[][]\TU/FreeMono(0)/m/n/10 )*  ["," 
+
+Underfull \hbox (badness 10000) in paragraph at lines 12150--12150
+[]\TU/FreeMono(0)/m/n/10 parameter_list_starargs:   "*"  [][] \TU/FreeMono(0)/m
+/it/10 star_parameter[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/
+it/10 defparameter[][]\TU/FreeMono(0)/m/n/10 )*  ["," 
+
+Underfull \hbox (badness 10000) in paragraph at lines 12151--12151
+[]                           \TU/FreeMono(0)/m/n/10 |  "*"  (","  [][] \TU/Free
+Mono(0)/m/it/10 defparameter[][]\TU/FreeMono(0)/m/n/10 )+  [","  [[][] \TU/Free
+Mono(0)/m/it/10 parameter_star_
+[129]
+Underfull \hbox (badness 10000) in paragraph at lines 12275--12275
+[]\TU/FreeMono(0)/m/n/10 classdef:    [[][] \TU/FreeMono(0)/m/it/10 decorators[
+][]\TU/FreeMono(0)/m/n/10 ]  "class"  [][] \TU/FreeMono(0)/m/it/10 classname[][
+]  \TU/FreeMono(0)/m/n/10 [[][] \TU/FreeMono(0)/m/it/10 type_params[][]\TU/Free
+Mono(0)/m/n/10 ]  [[][] \TU/FreeMono(0)/m/it/10 inheritance[][]\TU/FreeMono(0)/
+m/n/10 ] 
+[130] [131]
+Underfull \hbox (badness 10000) in paragraph at lines 12372--12372
+[]\TU/FreeMono(0)/m/n/10 async_funcdef:  [[][] \TU/FreeMono(0)/m/it/10 decorato
+rs[][]\TU/FreeMono(0)/m/n/10 ]  "async"  "def"  [][] \TU/FreeMono(0)/m/it/10 fu
+ncname[][]  \TU/FreeMono(0)/m/n/10 "("  [[][] \TU/FreeMono(0)/m/it/10 parameter
+_list[][]\TU/FreeMono(0)/m/n/10 ] 
+[132] [133] [134] [135] [136] [137] [138]
+Chapter 9.
+[139]
+Underfull \hbox (badness 10000) in paragraph at lines 12857--12857
+[]\TU/FreeMono(0)/m/n/10 interactive_input:  [[][] \TU/FreeMono(0)/m/it/10 stmt
+_list[][]\TU/FreeMono(0)/m/n/10 ]  NEWLINE  |  [][] \TU/FreeMono(0)/m/it/10 com
+pound_stmt[][]  \TU/FreeMono(0)/m/n/10 NEWLINE  | 
+[140]
+Chapter 10.
+[141]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[142]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[143]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[144]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[145]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[146]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[147]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[148]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[149]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[150]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[151]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[152]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[153]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[154]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[155]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[156] [157] [158]
+Appendix A.
+[159] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178]
+Appendix B.
+[179] [180]
+Appendix C.
+[181] [182] [183] [184] [185]
+Overfull \vbox (2.1092pt too high) detected at line 15766
+[186]
+Overfull \vbox (1.01921pt too high) detected at line 15831
+[187] [188] [189] [190]
+Underfull \vbox (badness 10000) detected at line 16201
+
+Underfull \vbox (badness 10000) detected at line 16201
+[191]
+Underfull \vbox (badness 10000) detected at line 16201
+
+Underfull \vbox (badness 10000) detected at line 16201
+[192] [193]
+Overfull \vbox (2.1992pt too high) detected at line 16292
+[194]
+Overfull \vbox (2.1992pt too high) detected at line 16367
+[195]
+Overfull \vbox (1.01917pt too high) detected at line 16431
+[196]
+Overfull \vbox (1.08916pt too high) detected at line 16491
+[197]
+Overfull \vbox (2.02916pt too high) detected at line 16575
+[198] [199] [200]
+Appendix D.
+(./reference.ind [201] [202] [203] [204] [205] [206] [207] [208]
+Underfull \hbox (badness 10000) in paragraph at lines 715--716
+[]\TU/FreeMono(0)/m/n/10 filesystem encoding and error handler --
+[209] [210] [211] [212]
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1179
+[]\TU/FreeMono(0)/m/n/10 Python \TU/FandolFang-Regular(0)/m/it/10 增 强 建 议；| \TU
+/FreeMono(0)/m/n/10 PEP 749#pep749-
+[213] [214] [215] [216] [217] [218]) (./reference.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `reference.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+Output written on reference.pdf (226 pages).
+Transcript written on reference.log.
+Latexmk: Getting log file 'reference.log'
+Latexmk: Examining 'reference.fls'
+Latexmk: Examining 'reference.log'
+Latexmk: Index file 'reference.idx' was written
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'reference.pdf'
+Latexmk: applying rule 'makeindex reference.idx'...
+Rule 'makeindex reference.idx':  Reasons for rerun
+Changed files or newly in use/created:
+  reference.idx
+
+------------
+Run number 2 of rule 'makeindex reference.idx'
+------------
+------------
+Running 'python makeindex-fix.py  -s python.ist -o "reference.ind" "reference.idx"'
+------------
+This is makeindex, version 2.17 [TeX Live 2023] (kpathsea + Thai support).
+Scanning style file ./python.ist.......done (7 attributes redefined, 0 ignored).
+Scanning input file reference.idx.....done (1804 entries accepted, 0 rejected).
+Sorting entries..................done (21018 comparisons).
+Generating output file reference.ind.....done (1878 lines written, 0 warnings).
+Output written in reference.ind.
+Transcript written in reference.ilg.
+  reference.ind: 删坏标题 6  非字母标题 1  数字标题 0  页码链接 1729  断点 909
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  reference.aux
+  reference.ind
+  reference.out
+  reference.toc
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'xelatex -interaction=nonstopmode  -file-line-error -recorder  "reference.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./reference.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(./sphinxmanual.cls
+Document Class: sphinxmanual 2019/12/01 v2.3.0 Document class (Sphinx manual)
+(/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo)))
+(/usr/share/texlive/texmf-dist/tex/latex/cmap/cmap.sty
+
+Package cmap Warning: pdftex not detected - exiting.
+
+) (/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-xetex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/ctex/ctexhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/fncychap/fncychap.sty) (./sphinx.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(./sphinxoptionshyperref.sty) (./sphinxoptionsgeometry.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/capt-of/capt-of.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(./sphinxlatexgraphics.sty) (./sphinxpackageboxes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/pict2e.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/pict2e.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/pict2e/p2e-xetex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/ellipse/ellipse.sty))
+(./sphinxlatexadmonitions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/framed/framed.sty)
+(./sphinxpackagefootnote.sty)) (./sphinxlatexliterals.sty
+(/usr/share/texlive/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/alltt.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/upquote/upquote.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/needspace/needspace.sty))
+(./sphinxlatexshadowbox.sty) (./sphinxlatexcontainers.sty)
+(./sphinxhighlight.sty) (./sphinxlatextables.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tabulary/tabulary.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty))
+(./sphinxlatexnumfig.sty) (./sphinxlatexlists.sty) (./sphinxlatexindbibtoc.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/makeidx.sty))
+(./sphinxlatexstylepage.sty
+(/usr/share/texlive/texmf-dist/tex/latex/parskip/parskip.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty))
+(./sphinxlatexstyleheadings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty))
+(./sphinxlatexstyletext.sty) (./sphinxlatexobjects.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/oberdiek/hypcap.sty
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty))
+(./sphinxmessages.sty)
+Writing index file reference.idx
+
+Package xeCJK Warning: Fandol is being set as the default font for CJK text.
+(xeCJK)                Please make sure it has been properly installed.
+
+
+Package fontspec Warning: Font "FandolSong-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+(./reference.aux) (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(./reference.out) (./reference.out)
+
+Package fontspec Warning: Font "FandolHei-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+
+LaTeX Font Warning: Font shape `TU/FandolHei-Regular(0)/b/it' undefined
+(Font)              using `TU/FandolHei-Regular(0)/b/n' instead on input line 1
+25.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) [1] [2]
+(./reference.toc [1]
+
+Package fontspec Warning: Font "FandolFang-Regular" does not contain requested
+(fontspec)                Script "CJK".
+
+[2] [3] [4]) [5] [6] [1] [2]
+Chapter 1.
+[3] [4] [5] [6]
+Chapter 2.
+[7] [8]
+
+LaTeX Font Warning: Font shape `TU/FandolFang-Regular(0)/m/it' undefined
+(Font)              using `TU/FandolFang-Regular(0)/m/n' instead on input line 
+712.
+
+[9] [10] [11]
+Missing character: There is no 〰 (U+3030) in font [FandolFang-Regular.otf]/OT:l
+anguage=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+[12] [13] [14] [15]
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+Missing character: There is no ሴ (U+1234) in font [FreeMono.otf]/OT:script=latn
+;language=dflt;!
+Missing character: There is no ሴ (U+1234) in font [FreeMono.otf]/OT:script=latn
+;language=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+n;language=dflt;!
+[16] [17] [18] [19] [20]
+Underfull \hbox (badness 10000) in paragraph at lines 1937--1937
+[]\TU/FreeMono(0)/m/n/10 integer:      [][] \TU/FreeMono(0)/m/it/10 decinteger[
+][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 bininteger[][]  \TU
+/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 octinteger[][]  \TU/FreeMon
+o(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 hexinteger[][]  \TU/FreeMono(0)/m/n
+/10 | 
+[21] [22]
+Underfull \hbox (badness 10000) in paragraph at lines 2103--2103
+[]\TU/FreeMono(0)/m/n/10 assignment_operator:   "+="  |  "-="  |  "*="  |  "**=
+"  |  "/="  |  "//="  | 
+
+Underfull \hbox (badness 10000) in paragraph at lines 2104--2104
+[]                       \TU/FreeMono(0)/m/n/10 "&="  |  "|="  |  "^="  |  "<<=
+"  |  ">>="  |  "@="  | 
+[23] [24]
+Chapter 3.
+[25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36] [37] [38] [39]
+[40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]
+[55] [56] [57] [58] [59] [60] [61] [62]
+Chapter 4.
+[63] [64] [65] [66] [67] [68] [69] [70]
+Chapter 5.
+[71] [72] [73] [74] [75] [76] [77] [78] [79] [80]
+Chapter 6.
+[81] [82] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92]
+Underfull \hbox (badness 10000) in paragraph at lines 8989--8989
+[]\TU/FreeMono(0)/m/n/10 call:                 [][] \TU/FreeMono(0)/m/it/10 pri
+mary[][]  \TU/FreeMono(0)/m/n/10 "("  [[][] \TU/FreeMono(0)/m/it/10 argument_li
+st[][]  \TU/FreeMono(0)/m/n/10 [","]  |  [][] \TU/FreeMono(0)/m/it/10 comprehen
+sion[][]\TU/FreeMono(0)/m/n/10 ] 
+[93] [94] [95] [96] [97] [98] [99] [100]
+Underfull \hbox (badness 10000) in paragraph at lines 9666--9666
+[]\TU/FreeMono(0)/m/n/10 flexible_expression_list:  [][] \TU/FreeMono(0)/m/it/1
+0 flexible_expression[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/
+it/10 flexible_expression[][]\TU/FreeMono(0)/m/n/10 )* 
+
+Underfull \hbox (badness 10000) in paragraph at lines 9669--9669
+[]\TU/FreeMono(0)/m/n/10 yield_list:               [][] \TU/FreeMono(0)/m/it/10
+ expression_list[][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 st
+arred_expression[][]  \TU/FreeMono(0)/m/n/10 "," 
+
+Underfull \hbox (badness 7362) in paragraph at lines 9779--9782
+[]|\TU/FreeMono(0)/m/n/10 x[index]\TU/FreeSerif(0)/m/n/10 , \TU/FreeMono(0)/m/n
+/10 x[index:index] x(arguments...)\TU/FreeSerif(0)/m/n/10 , \TU/FreeMono(0)/m/n
+/10 x.
+[101] [102]
+Chapter 7.
+[103]
+Underfull \hbox (badness 10000) in paragraph at lines 9976--9976
+[]\TU/FreeMono(0)/m/n/10 assignment_stmt:  ([][] \TU/FreeMono(0)/m/it/10 target
+_list[][]  \TU/FreeMono(0)/m/n/10 "=")+  ([][] \TU/FreeMono(0)/m/it/10 starred_
+expression[][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/it/10 yield_
+[104]
+Underfull \hbox (badness 10000) in paragraph at lines 10115--10115
+[]\TU/FreeMono(0)/m/n/10 augmented_assignment_stmt:  [][] \TU/FreeMono(0)/m/it/
+10 augtarget[][]  [][] augop[][]  \TU/FreeMono(0)/m/n/10 ([][] \TU/FreeMono(0)/
+m/it/10 expression_list[][]  \TU/FreeMono(0)/m/n/10 |  [][] \TU/FreeMono(0)/m/i
+t/10 yield_
+
+Underfull \hbox (badness 10000) in paragraph at lines 10117--10117
+[]\TU/FreeMono(0)/m/n/10 augop:                     "+="  |  "-="  |  "*="  |  
+"@="  |  "/="  |  "//="  | 
+[105] [106] [107] [108]
+Underfull \hbox (badness 10000) in paragraph at lines 10481--10481
+[]\TU/FreeMono(0)/m/n/10 import_stmt:     "import"  [][] \TU/FreeMono(0)/m/it/1
+0 module[][]  \TU/FreeMono(0)/m/n/10 ["as"  [][] \TU/FreeMono(0)/m/it/10 identi
+fier[][]\TU/FreeMono(0)/m/n/10 ]  (","  [][] \TU/FreeMono(0)/m/it/10 module[][]
+  \TU/FreeMono(0)/m/n/10 ["as" 
+
+Underfull \hbox (badness 10000) in paragraph at lines 10482--10482
+[]                 \TU/FreeMono(0)/m/n/10 |  "from"  [][] \TU/FreeMono(0)/m/it/
+10 relative_module[][]  \TU/FreeMono(0)/m/n/10 "import"  [][] \TU/FreeMono(0)/m
+/it/10 identifier[][]  \TU/FreeMono(0)/m/n/10 ["as" 
+
+Underfull \hbox (badness 10000) in paragraph at lines 10484--10484
+[]                 \TU/FreeMono(0)/m/n/10 |  "from"  [][] \TU/FreeMono(0)/m/it/
+10 relative_module[][]  \TU/FreeMono(0)/m/n/10 "import"  "("  [][] \TU/FreeMono
+(0)/m/it/10 identifier[][]  \TU/FreeMono(0)/m/n/10 ["as" 
+[109] [110] [111] [112] [113] [114]
+Chapter 8.
+[115] [116] [117] [118]
+Underfull \hbox (badness 10000) in paragraph at lines 11139--11139
+[]\TU/FreeMono(0)/m/n/10 with_stmt:          "with"  (  "("  [][] \TU/FreeMono(
+0)/m/it/10 with_stmt_contents[][]  \TU/FreeMono(0)/m/n/10 ","?  ")"  |  [][] \T
+U/FreeMono(0)/m/it/10 with_stmt_
+[119] [120] [121] [122] [123] [124] [125] [126] [127]
+Underfull \hbox (badness 10000) in paragraph at lines 12142--12142
+[]\TU/FreeMono(0)/m/n/10 funcdef:                   [[][] \TU/FreeMono(0)/m/it/
+10 decorators[][]\TU/FreeMono(0)/m/n/10 ]  "def"  [][] \TU/FreeMono(0)/m/it/10 
+funcname[][]  \TU/FreeMono(0)/m/n/10 [[][] \TU/FreeMono(0)/m/it/10 type_params[
+][]\TU/FreeMono(0)/m/n/10 ]  "(" 
+[128]
+Underfull \hbox (badness 10000) in paragraph at lines 12146--12146
+[]\TU/FreeMono(0)/m/n/10 parameter_list:            [][] \TU/FreeMono(0)/m/it/1
+0 defparameter[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/it/10 d
+efparameter[][]\TU/FreeMono(0)/m/n/10 )*  ","  "/"  ["," 
+
+Underfull \hbox (badness 10000) in paragraph at lines 12148--12148
+[]\TU/FreeMono(0)/m/n/10 parameter_list_no_posonly:  [][] \TU/FreeMono(0)/m/it/
+10 defparameter[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/it/10 
+defparameter[][]\TU/FreeMono(0)/m/n/10 )*  ["," 
+
+Underfull \hbox (badness 10000) in paragraph at lines 12150--12150
+[]\TU/FreeMono(0)/m/n/10 parameter_list_starargs:   "*"  [][] \TU/FreeMono(0)/m
+/it/10 star_parameter[][]  \TU/FreeMono(0)/m/n/10 (","  [][] \TU/FreeMono(0)/m/
+it/10 defparameter[][]\TU/FreeMono(0)/m/n/10 )*  ["," 
+
+Underfull \hbox (badness 10000) in paragraph at lines 12151--12151
+[]                           \TU/FreeMono(0)/m/n/10 |  "*"  (","  [][] \TU/Free
+Mono(0)/m/it/10 defparameter[][]\TU/FreeMono(0)/m/n/10 )+  [","  [[][] \TU/Free
+Mono(0)/m/it/10 parameter_star_
+[129]
+Underfull \hbox (badness 10000) in paragraph at lines 12275--12275
+[]\TU/FreeMono(0)/m/n/10 classdef:    [[][] \TU/FreeMono(0)/m/it/10 decorators[
+][]\TU/FreeMono(0)/m/n/10 ]  "class"  [][] \TU/FreeMono(0)/m/it/10 classname[][
+]  \TU/FreeMono(0)/m/n/10 [[][] \TU/FreeMono(0)/m/it/10 type_params[][]\TU/Free
+Mono(0)/m/n/10 ]  [[][] \TU/FreeMono(0)/m/it/10 inheritance[][]\TU/FreeMono(0)/
+m/n/10 ] 
+[130] [131]
+Underfull \hbox (badness 10000) in paragraph at lines 12372--12372
+[]\TU/FreeMono(0)/m/n/10 async_funcdef:  [[][] \TU/FreeMono(0)/m/it/10 decorato
+rs[][]\TU/FreeMono(0)/m/n/10 ]  "async"  "def"  [][] \TU/FreeMono(0)/m/it/10 fu
+ncname[][]  \TU/FreeMono(0)/m/n/10 "("  [[][] \TU/FreeMono(0)/m/it/10 parameter
+_list[][]\TU/FreeMono(0)/m/n/10 ] 
+[132] [133] [134] [135] [136] [137] [138]
+Chapter 9.
+[139]
+Underfull \hbox (badness 10000) in paragraph at lines 12857--12857
+[]\TU/FreeMono(0)/m/n/10 interactive_input:  [[][] \TU/FreeMono(0)/m/it/10 stmt
+_list[][]\TU/FreeMono(0)/m/n/10 ]  NEWLINE  |  [][] \TU/FreeMono(0)/m/it/10 com
+pound_stmt[][]  \TU/FreeMono(0)/m/n/10 NEWLINE  | 
+[140]
+Chapter 10.
+[141]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[142]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[143]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[144]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[145]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[146]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[147]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[148]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[149]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[150]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[151]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[152]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[153]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[154]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[155]
+Underfull \vbox (badness 10000) detected at line 13843
+
+Underfull \vbox (badness 10000) detected at line 13843
+[156] [157] [158]
+Appendix A.
+[159] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170]
+[171] [172] [173] [174] [175] [176] [177] [178]
+Appendix B.
+[179] [180]
+Appendix C.
+[181] [182] [183] [184] [185]
+Overfull \vbox (2.1092pt too high) detected at line 15766
+[186]
+Overfull \vbox (1.01921pt too high) detected at line 15831
+[187] [188] [189] [190]
+Underfull \vbox (badness 10000) detected at line 16201
+
+Underfull \vbox (badness 10000) detected at line 16201
+[191]
+Underfull \vbox (badness 10000) detected at line 16201
+
+Underfull \vbox (badness 10000) detected at line 16201
+[192] [193]
+Overfull \vbox (2.1992pt too high) detected at line 16292
+[194]
+Overfull \vbox (2.1992pt too high) detected at line 16367
+[195]
+Overfull \vbox (1.01917pt too high) detected at line 16431
+[196]
+Overfull \vbox (1.08916pt too high) detected at line 16491
+[197]
+Overfull \vbox (2.02916pt too high) detected at line 16575
+[198] [199] [200]
+Appendix D.
+(./reference.ind [201] [202] [203] [204] [205] [206] [207] [208]
+Underfull \hbox (badness 10000) in paragraph at lines 715--716
+[]\TU/FreeMono(0)/m/n/10 filesystem encoding and error handler --
+[209] [210] [211] [212]
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1179
+[]\TU/FreeMono(0)/m/n/10 Python \TU/FandolFang-Regular(0)/m/it/10 增 强 建 议；| \TU
+/FreeMono(0)/m/n/10 PEP 749#pep749-
+[213] [214] [215] [216] [217] [218]) (./reference.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ )
+(see the transcript file for additional information)
+Output written on reference.pdf (226 pages).
+Transcript written on reference.log.
+Latexmk: ====Undefined refs and citations with line #s in .tex file:
+  Missing character: There is no 〰 (U+3030) in font [FandolFang-Regular.otf]/OT:l
+  Missing character: There is no 〰 (U+3030) in font [FandolFang-Regular.otf]/OT:language=dflt;!
+  Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+  Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=latn;language=dflt;!
+  Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+  Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=latn;language=dflt;!
+  Missing character: There is no 🐍 (U+1F40D) in font [FreeMono.otf]/OT:script=lat
+ And 9 more --- see log file 'reference.log'
+Latexmk: Getting log file 'reference.log'
+Latexmk: Examining 'reference.fls'
+Latexmk: Examining 'reference.log'
+Latexmk: Index file 'reference.idx' was written
+Latexmk: Log file says output to 'reference.pdf'
+Latexmk: Summary of warnings from last run of *latex:
+  =====Latex reported missing or unavailable character(s).
+=====See log file for details.
+Latexmk: All targets (reference.pdf) are up-to-date
+
