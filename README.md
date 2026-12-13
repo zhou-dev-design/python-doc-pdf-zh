@@ -74,7 +74,7 @@
 | 3.15 | 10 | 29 | **39** | 新增 abi3t 迁移 |
 | ~~3.10~~ | 10 | 17 | ~~27~~ | 已 EOL，产物在 `old` |
 
-版本区间是**闭区间**（`distributing` 填 `max=3.10`、`builtins` 填 `min=3.13`），上游再删哪册只加一个 `max`。改法：界面「分册配置…」可视化编辑，或改 `volumes.json` 后 `--tool name-map --check` 自检。
+版本区间是**闭区间**（`distributing` 填 `max=3.10`、`builtins` 填 `min=3.13`），上游再删哪册只加一个 `max`。**上游改名**（如 3.14 起 `a-conceptual-overview-of-asyncio` → `asyncio`）登记两条 slug、共用同一个 0901 编号与目标文件名，靠互斥区间（旧 `max=3.13` / 新 `min=3.14`）保证任一版本只生效一个 —— 册数不变、跨版本文件名仍可逐册比对。改法：界面「分册配置…」可视化编辑，或改 `volumes.json` 后 `--tool name-map --check` 自检，`--tool volumes --verify` 联网核对。
 
 ## 本地怎么跑
 
@@ -153,7 +153,7 @@ sphinx-pdf/
 | 3.11 | [3.11.14](https://docs.python.org/zh-cn/3.11/archives/python-3.11.14-docs-pdf-a4.zip) | 27.1 MB | 2025-10-16 | 2023 | 3.11.14 | 3.11.18 | 4 版 |
 | 3.12 | [3.12](https://docs.python.org/zh-cn/3.12/archives/python-3.12-docs-pdf-a4.zip) | 29.8 MB | 2025-09-30 | 2023 | 3.12.11 | 3.12.16 | 5 版 |
 | 3.13 | [3.13](https://docs.python.org/zh-cn/3.13/archives/python-3.13-docs-pdf-a4.zip) | 32.9 MB | 2025-10-02 | 2023 | 3.13.7 | 3.13.18 | 11 版 |
-| 3.14 | [3.14](https://docs.python.org/zh-cn/3.14/archives/python-3.14-docs-pdf-a4.zip) | 34.2 MB | 2025-10-02 | 2023 | 3.14.0rc3 | 3.14.10 | 11 版 |
+| 3.14 | [3.14](https://docs.python.org/zh-cn/3.14/archives/python-3.14-docs-pdf-a4.zip) | 34.2 MB | 2025-10-02 | 2023 | 3.14.0rc3 | 3.14.11 | 12 版 |
 
 出包日期取自 CDN 的 `Last-Modified`（UTC，表内已换算）；「TeX」= `Producer` 的引擎所属发行版：3.6/3.7 是 `XeTeX 0.99998`，3.8 起 276 册全是 `xdvipdfmx (20220710)` = TL2023。查补丁版号认英文站（去掉路径里的 `zh-cn/`）或 [endoflife.date](https://endoflife.date/python)。
 </details>

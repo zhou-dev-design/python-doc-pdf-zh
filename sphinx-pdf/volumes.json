@@ -77,7 +77,15 @@
       "name": "0901asyncio 的概念概述",
       "title": "asyncio 的概念概述",
       "kind": "howto",
-      "min": "3.13"
+      "min": "3.13",
+      "max": "3.13"
+    },
+    {
+      "slug": "howto-asyncio",
+      "name": "0901asyncio 的概念概述",
+      "title": "asyncio 的概念概述",
+      "kind": "howto",
+      "min": "3.14"
     },
     {
       "slug": "howto-annotations",

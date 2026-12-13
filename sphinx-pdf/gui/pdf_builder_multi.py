@@ -4609,7 +4609,12 @@ HOWTO: list[tuple[str, str, str]] = [
     # ★ 表内顺序 = 合并册书签顺序 = **09xx 编号升序**（`selfcheck` 会校验）。
     #   2026-09-27 起 `Python 指南` 下**不再分组**：各册平铺，与用户给的参考图一致。
     #   所以 0929 不能再插到 0917/0918 之间 —— 它按编号排在最后。
+    # ★ 上游改名：3.14 起 `a-conceptual-overview-of-asyncio.rst` → `asyncio.rst`。
+    #   两个 slug 共用 0901 / 同一目标文件名，区间互斥（旧 max=3.13、新 min=3.14），
+    #   所以每版只会有其中一个生效 —— 目标文件名不随版本变，跨版本仍可逐册比对。
     ('howto-a-conceptual-overview-of-asyncio',
+     '0901asyncio 的概念概述',              'asyncio 的概念概述'),
+    ('howto-asyncio',
      '0901asyncio 的概念概述',              'asyncio 的概念概述'),
     ('howto-annotations',
      '0902注解最佳实践',                    '注解最佳实践'),
@@ -4698,6 +4703,9 @@ MIN_VERSION: dict[str, tuple[int, int]] = {
     'howto-perf_profiling':        (3, 12),   # Linux perf
     'howto-argparse-optparse':     (3, 12),   # optparse → argparse 迁移
     'howto-a-conceptual-overview-of-asyncio': (3, 13),
+    # 上游 3.14 起把上面的 asyncio 概念概述改名成 `howto/asyncio.rst`。
+    # 两个 slug 共用 0901 与目标文件名，靠区间互斥保证任一版本只有一个生效。
+    'howto-asyncio':               (3, 14),
     'howto-timerfd':               (3, 13),
     'howto-free-threading-python': (3, 13),
     'howto-free-threading-extensions': (3, 13),
@@ -4712,6 +4720,8 @@ MIN_VERSION: dict[str, tuple[int, int]] = {
 MAX_VERSION: dict[str, tuple[int, int]] = {
     # 3.11 起《Distributing Python Modules》并入 installing，distributing/ 目录被删。
     'distributing': (3, 10),
+    # 上游 3.14 起把 a-conceptual-overview-of-asyncio 改名成 asyncio —— 旧 slug 到此为止。
+    'howto-a-conceptual-overview-of-asyncio': (3, 13),
 }
 
 
@@ -5098,21 +5108,34 @@ def selfcheck() -> list[str]:
       slug 拼错、分组名写了个不存在的组、`MIN_VERSION` 的 slug 根本没登记。
       这些错误在构建时都不报，要到「两册同名被覆盖」或「合并册缺一章」才暴露。
       `python tools/name_map.py --check` 就是专门盯这个的。
+
+      ★ 例外：上游**改名**时两个 slug 会共用同一目标文件名与 09xx 编号
+        （如 3.14 起 `a-conceptual-overview-of-asyncio` → `asyncio`），只要
+        版本区间互斥（旧 max < 新 min），任一版本只会有其中一个生效，就不算撞车。
     """
     problems: list[str] = []
 
-    def dup(items: list[str], what: str) -> None:
-        seen: set[str] = set()
-        for it in items:
-            if it in seen:
-                problems.append(f'{what}重复：{it}')
-            seen.add(it)
+    def disjoint(sa: str, sb: str) -> bool:
+        """两个 slug 的版本区间互斥 —— 改名别名的合法条件。"""
+        ha, hb = max_version_of(sa), max_version_of(sb)
+        la, lb = min_version_of(sa), min_version_of(sb)
+        return (ha is not None and lb > ha) or (hb is not None and la > hb)
 
-    all_slugs = [s for s, _f in all_entries()]
-    all_fnames = [f for _s, f in all_entries()]
-    dup(all_slugs, '上游产物名')
-    dup(all_fnames, '目标文件名')
-    dup(used_numbers(), '09xx 编号')
+    def dup(items, what: str) -> None:
+        """传 (值, slug) 对会放行互斥的改名别名；传纯字符串则一律按重复算。"""
+        seen: dict[str, str] = {}
+        for item in items:
+            val, slug = item if isinstance(item, tuple) else (item, '')
+            prev = seen.get(val)
+            if prev is not None and not (slug and prev and disjoint(prev, slug)):
+                problems.append(f'{what}重复：{val}（{prev} / {slug} 的版本区间重叠）')
+            seen[val] = slug
+
+    entries = all_entries()
+    all_slugs = [s for s, _f in entries]
+    dup([(s, s) for s, _f in entries], '上游产物名')
+    dup([(f, s) for s, f in entries], '目标文件名')
+    dup([(f[:4], s) for s, f, _t in HOWTO if f[:4].isdigit()], '09xx 编号')
 
     # 编号必须是 4 位数字，且 09xx 段的号要能排上序
     for slug, fname, _t in HOWTO:
