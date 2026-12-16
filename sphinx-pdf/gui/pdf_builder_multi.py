@@ -6015,6 +6015,19 @@ def current_title(text: str) -> str | None:
 def target_title(tex_name: str, text: str) -> str | None:
     tpl = TITLES.get(tex_name)
     if tpl is None:
+        # ★ 2026-12-16：HOWTO 封面兜底。上游 3.14 起把 HOWTO 标题从 Title Case
+        #   改成 sentence case（`Argparse Tutorial` → `Argparse tutorial`），
+        #   zh-cn 同步了 msgid 但 msgstr 还没翻（空串）；`fix_msgid_drift` 的判据
+        #   是「rst 标题不是任何 msgid」，此时新标题已经是 msgid，于是跳过 →
+        #   封面 \title{} 回退英文。HOWTO 原来不在 TITLES 表里（靠译文命中），
+        #   结果整批指南册封面/页眉变英文（正文仍是中文、书签也是中文）。
+        #   兜底用 name_map HOWTO 表的中文书签标题，但**只在封面当前是英文时**
+        #   才接管：3.12/3.13 译文命中的册子封面已是中文，这里原样保留，绝不动。
+        have = current_title(text)
+        if have is not None and not CJK_RE.search(have):
+            for slug, _fname, btitle in HOWTO:
+                if slug == tex_name:
+                    return btitle
         return None
     if "{v}" in tpl:
         m = RELEASE_RE.search(text)
@@ -6062,8 +6075,12 @@ def loct_main() -> int:
         print(f"目录不存在：{d}", file=sys.stderr)
         return 2
 
+    # ★ 候选 = TITLES（11 册主册 + perf_profiling + abi3t-migration）∪ 全部 HOWTO。
+    #   HOWTO 平时靠译文命中，封面已是中文 → target_title 返回 None → 不改；
+    #   只有像 3.14/3.15 那样 msgid 漂移导致封面英文时，兜底才接管。
+    candidates = list(TITLES) + [s for s, _f, _t in HOWTO if s not in TITLES]
     todo: list[str] = []
-    for tex_name in TITLES:
+    for tex_name in candidates:
         p = d / f"{tex_name}.tex"
         if not p.is_file():
             continue
