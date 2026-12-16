@@ -4609,13 +4609,16 @@ HOWTO: list[tuple[str, str, str]] = [
     # ★ 表内顺序 = 合并册书签顺序 = **09xx 编号升序**（`selfcheck` 会校验）。
     #   2026-09-27 起 `Python 指南` 下**不再分组**：各册平铺，与用户给的参考图一致。
     #   所以 0929 不能再插到 0917/0918 之间 —— 它按编号排在最后。
-    # ★ 上游改名：3.14 起 `a-conceptual-overview-of-asyncio.rst` → `asyncio.rst`。
-    #   两个 slug 共用 0901 / 同一目标文件名，区间互斥（旧 max=3.13、新 min=3.14），
-    #   所以每版只会有其中一个生效 —— 目标文件名不随版本变，跨版本仍可逐册比对。
+    # ★ 上游改名：3.14 起 `a-conceptual-overview-of-asyncio.rst` → `asyncio.rst`，
+    #   标题也从 `A Conceptual Overview of asyncio` 改成 `How asyncio works`。
+    #   两个 slug 共用 0901 / 同一目标文件名 / 同一中文名，区间互斥
+    #   （旧 max=3.13、新 min=3.14），所以每版只会有其中一个生效 ——
+    #   目标文件名不随版本变，跨版本仍可逐册比对。中文名取新标题"工作原理"，
+    #   两个 slug 一起改，避免 3.13 与 3.14/3.15 逐册比对时对不上。
     ('howto-a-conceptual-overview-of-asyncio',
-     '0901asyncio 的概念概述',              'asyncio 的概念概述'),
+     '0901asyncio 的工作原理',              'asyncio 的工作原理'),
     ('howto-asyncio',
-     '0901asyncio 的概念概述',              'asyncio 的概念概述'),
+     '0901asyncio 的工作原理',              'asyncio 的工作原理'),
     ('howto-annotations',
      '0902注解最佳实践',                    '注解最佳实践'),
     ('howto-argparse',
@@ -6970,7 +6973,7 @@ def rnpdf_main() -> int:
 #     安装 Python 模块               ← 08 installing
 #     Python 指南                    ← howto 的分组节点（自己没有页）
 #         通用                                  ← 官网 howto 索引页第 1 组（13 册）
-#             asyncio 的概念概述                  ← 该册标题，它自己的书签挂在下面
+#             asyncio 的工作原理                  ← 该册标题，它自己的书签挂在下面
 #             ...
 #         高级开发                               ← 第 2 组（0929 是 3.15 才有的）
 #         调试和性能分析                          ← 第 3 组（0925 是 3.14 才有的）
