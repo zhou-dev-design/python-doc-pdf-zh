@@ -74,8 +74,8 @@
     },
     {
       "slug": "howto-a-conceptual-overview-of-asyncio",
-      "name": "0901asyncio 的工作原理",
-      "title": "asyncio 的工作原理",
+      "name": "0901asyncio 的概念概述",
+      "title": "asyncio 的概念概述",
       "kind": "howto",
       "min": "3.13",
       "max": "3.13"

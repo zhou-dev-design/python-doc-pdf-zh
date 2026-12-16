@@ -4611,12 +4611,13 @@ HOWTO: list[tuple[str, str, str]] = [
     #   所以 0929 不能再插到 0917/0918 之间 —— 它按编号排在最后。
     # ★ 上游改名：3.14 起 `a-conceptual-overview-of-asyncio.rst` → `asyncio.rst`，
     #   标题也从 `A Conceptual Overview of asyncio` 改成 `How asyncio works`。
-    #   两个 slug 共用 0901 / 同一目标文件名 / 同一中文名，区间互斥
-    #   （旧 max=3.13、新 min=3.14），所以每版只会有其中一个生效 ——
-    #   目标文件名不随版本变，跨版本仍可逐册比对。中文名取新标题"工作原理"，
-    #   两个 slug 一起改，避免 3.13 与 3.14/3.15 逐册比对时对不上。
+    #   两个 slug 共用 0901 编号、区间互斥（旧 max=3.13、新 min=3.14），
+    #   每版只会有其中一个生效；跨版本对齐靠**编号**，中文名则按各版实际标题：
+    #     3.13 及更早 → 0901asyncio 的概念概述（旧标题 Conceptual Overview）
+    #     3.14 及以后 → 0901asyncio 的工作原理（新标题 How asyncio works）
+    #   文件名/书签/封面都读这里的 title，故各版本显示与自身上游标题一致。
     ('howto-a-conceptual-overview-of-asyncio',
-     '0901asyncio 的工作原理',              'asyncio 的工作原理'),
+     '0901asyncio 的概念概述',              'asyncio 的概念概述'),
     ('howto-asyncio',
      '0901asyncio 的工作原理',              'asyncio 的工作原理'),
     ('howto-annotations',
