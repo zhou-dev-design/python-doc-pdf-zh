@@ -55,7 +55,7 @@
 - **附件恰好 2 个**：合并册（单本）+ `.rar`（全部分册 + 合并册 + 验收报告）。单册不逐个挂 —— GitHub 附件名只接受 ASCII，中文会被换成点号，**要单册就解压**。
 - **先清后传**：删掉不在本轮名单里的旧附件 → 上传 → 核对恰好 2 个；压缩包打不出来就报错、不发布。
 - **版本号取官方文档站 h1**（中/英站取较新者），缓存在 `sphinx-pdf/version-titles.json`，每轮刷新并自动 commit。用解释器自报的版本会「内容新、文件名旧」，而且**零报错**。
-- 三根分支：`main`（代码）、`ci-logs`（失败诊断证据）、`old`（历史产物），都不放 PDF。
+- 三根分支：`main`（代码）、`ci-logs`（失败诊断证据，平时为空）、`old`（历史 PDF 归档：EOL 版与被顶下来的旧补丁版，[说明见该分支 README](https://github.com/zhou-dev-design/python-doc-pdf-zh/tree/old)）。
 
 ## 更新日志（tag = `changelogs`）
 
