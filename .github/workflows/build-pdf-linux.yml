@@ -970,8 +970,12 @@ jobs:
   # ★ 五个 build job 并发，谁都不该改 README；这里在全部结束后统一收口，
   #   只替换两个标记之间的表格，其余一字不动。
   summary:
-    # 也依赖 prepare：要靠它的 matrix 算出「这轮应该有几个版本」
-    needs: [prepare, build]
+    # 也依赖 prepare：要靠它的 matrix 算出「这轮应该有几个版本」。
+    # ★ 还依赖 changelogs-publish：README 表格新增「更新日志」列，脚本要读
+    #   changelogs release 的**当天**附件（带日期）；不等它会读到昨天的链接。
+    #   该 job 在 push_branch/changelogs=false 时会被跳过，下面的 always() 保证
+    #   summary 仍会跑（跳过的依赖不算失败）。
+    needs: [prepare, build, changelogs-publish]
     # archive_only 时 build 被跳过，这里也就不必跑（build 跳过后拿不到构建信息，
     # 「更新 README 表格」那一步会失败）。
     if: always() && github.event.inputs.archive_only != 'true'

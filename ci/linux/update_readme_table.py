@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把各版本的「构建时间 / 译文时间 / 下载直链」写进 README 的表格。
+"""把各版本的「构建时间 / 译文时间 / 下载直链 / 更新日志」写进 README 的表格。
 
 由 CI 的 summary job 调用：每个 build job 会产出 `build-info-<版本>.json`，
 这里把它们合并进 README.md 中 `<!-- BUILD-TABLE:BEGIN -->` 与
 `<!-- BUILD-TABLE:END -->` 之间的表格，一个版本一行：
 
-    版本 | 小版本号 | 构建时间 | 译文时间 | 合并册 PDF | 全部分册包
+    版本 | 小版本号 | 构建时间 | 译文时间 | 合并册 PDF | 全部分册包 | 更新日志
 
 设计要点（都是踩过的坑）：
 
@@ -65,12 +65,17 @@ PINNED = {
             "| [PDF · 36.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
             "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.pdf?raw=true) "
             "| [RAR · 49.8 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
-            "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.rar?raw=true) |",
+            "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.rar?raw=true) "
+            "| [更新日志 · 0.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
+            "/releases/download/changelogs/Python-3.10-changelog.pdf) |",
 }
 
+#: 更新日志 release 的固定 tag（与文档册的 v<full> 不同，单独一个 release）
+CHANGELOG_TAG = "changelogs"
+
 HEAD = [
-    "| 版本 | 小版本号 | PDF 构建时间 | 译文最后更新 | 合并册 PDF | 全部分册包 |",
-    "|-|-|-|-|-|-|",
+    "| 版本 | 小版本号 | PDF 构建时间 | 译文最后更新 | 合并册 PDF | 全部分册包 | 更新日志 |",
+    "|-|-|-|-|-|-|-|",
 ]
 
 ROW_RE = re.compile(r"^\|\s*(\d+\.\d+)\s*\|")
@@ -154,6 +159,26 @@ def link_cells(assets: list[dict]) -> tuple[str, str]:
     return link_cell(pdf, "PDF"), link_cell(arc, "RAR")
 
 
+def changelog_cell(assets: list[dict] | None, version: str) -> str | None:
+    """从 changelogs release 的附件里找某版本的更新日志直链。
+
+    附件名两种形态：`Python-3.11-changelog-20261219.pdf`（每天重建，带日期）
+    或 `Python-3.10-changelog.pdf`（冻结件，不带日期）。都按
+    `Python-<版本>-changelog` 前缀匹配，取第一个（每版只有一本）。
+    读不到 release / 找不到该版本时返回 None，由调用方保留旧单元格。
+    """
+    if not assets:
+        return None
+    prefix = f"python-{version}-changelog"
+    hit = next((a for a in assets
+                if a["name"].lower().startswith(prefix)
+                and a["name"].lower().endswith(".pdf")), None)
+    if not hit:
+        return None
+    mb = hit.get("size", 0) / 1048576
+    return f"[更新日志 · {mb:.1f} MB]({hit['browser_download_url']})"
+
+
 def main() -> int:
     infos = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "infos")
     readme = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "README.md")
@@ -190,33 +215,49 @@ def main() -> int:
 
     # ---------- 3. 拼表格（行集合严格等于 ORDER，顺序固定） ----------
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    # 更新日志是单独 release（tag=changelogs），每天由 CI 另出；这里读一次附件清单，
+    # 各版本共用。读不到不影响文档册表格，只让更新日志列沿用旧值。
+    changelog_assets = fetch_assets(CHANGELOG_TAG, token)
     lines = list(HEAD)
     for v in ORDER:
         if v in PINNED:
             lines.append(PINNED[v])
             continue
+
+        # 旧行（可能 6 列旧格式或 7 列新格式），用于「本轮没数据/读不到 API」时沿用
+        old = cells(old_rows.get(v, ""))
+        # 更新日志列：每版独立取（与文档册 release 是否读到无关）
+        ch_log = changelog_cell(changelog_assets, v)
+        # 旧行末列可能是更新日志（7 列）也可能是 RAR（6 列旧格式）
+        old_ch = old[-1] if len(old) >= 7 else "—"
+
         d = fresh.get(v)
         full = str(d.get("full") or "?").strip() if d else ""
         if not d or not full or full == "?":
-            # 本轮没构建 → 整行（含直链）原样保留
-            lines.append(old_rows.get(v) or f"| {v} | ? | — | — | 待发布 | 待发布 |")
+            # 本轮没构建 → 整行原样保留，但补齐第 7 列更新日志。
+            if old:
+                base = old[:6] if len(old) >= 6 else old + ["—"] * (6 - len(old))
+                lines.append("| " + " | ".join(base + [ch_log or old_ch]) + " |")
+            else:
+                lines.append(f"| {v} | ? | — | — | 待发布 | 待发布 | {ch_log or '—'} |")
             continue
+
         po = str(d.get("po") or "—").strip()
         zh = str(d.get("zh") or "—").strip()
         assets = fetch_assets(f"v{full}", token)
         if assets is None:
             # API 读不到：只有「旧行本来就是这一版」才能沿用那两条直链，
             # 否则会出现「行写着 3.15.3、链接指向 3.15.2 的文件」。
-            old = cells(old_rows.get(v, ""))
             old_full = old[1] if len(old) >= 2 else ""
+            # 列位置固定：0=版本 1=小版本 2=构建 3=译文 4=PDF 5=RAR 6=更新日志
             if len(old) >= 6 and old_full == full:
-                pdf_cell, arc_cell = old[-2], old[-1]
+                pdf_cell, arc_cell = old[4], old[5]
             else:
                 pdf_cell, arc_cell = "待发布", "待发布"
         else:
             print(f"  {full}：{len(assets)} 个附件")
             pdf_cell, arc_cell = link_cells(assets)
-        lines.append(f"| {v} | {full} | {po} | {zh} | {pdf_cell} | {arc_cell} |")
+        lines.append(f"| {v} | {full} | {po} | {zh} | {pdf_cell} | {arc_cell} | {ch_log or old_ch} |")
 
     # ★ 硬约束：表头 2 行 + 每个版本 1 行。多一行就说明有旧小版本漏进来了。
     expect = len(HEAD) + len(ORDER)
