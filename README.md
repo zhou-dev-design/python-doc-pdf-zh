@@ -66,13 +66,13 @@
 真源是 `sphinx-pdf/volumes.json`（依据各分支 `Doc/conf.py` 的 `latex_documents` + `howto/*.rst`，`--tool volumes --verify` 可联网逐条核对）：
 
 | 版本 | 静态册 | howto | 合计 | 差异 |
-|-|-|-|-|-|
+|:-:|:-:|:-:|:-:|:-:|
+| ~~3.10~~ | 10 | 17 | ~~27~~ | 已 EOL，产物在 `old` |
 | 3.11 | 9 | 20 | **29** | `distributing` 被上游并进 `installing` |
 | 3.12 | 9 | 23 | **32** | |
 | 3.13 | 10 | 27 | **37** | 拆出《内置参考手册》 |
 | 3.14 | 10 | 28 | **38** | 新增远程调试附加协议 |
 | 3.15 | 10 | 29 | **39** | 新增 abi3t 迁移 |
-| ~~3.10~~ | 10 | 17 | ~~27~~ | 已 EOL，产物在 `old` |
 
 版本区间是**闭区间**（`distributing` 填 `max=3.10`、`builtins` 填 `min=3.13`），上游删册只加一个 `max`。**上游改名**（如 3.14 起 `a-conceptual-overview-of-asyncio` → `asyncio`）登记两条 slug、共用同一编号，靠互斥区间（旧 `max=3.13` / 新 `min=3.14`）保证任一版本只生效一个。改法：界面「分册配置…」可视化编辑，或改 `volumes.json` 后 `--tool name-map --check` 自检、`--tool volumes --verify` 联网核对。
 
@@ -144,7 +144,7 @@ sphinx-pdf/
 3.15 没有官方 PDF；3.13 / 3.14 停在 2025-10-02，3.14 那份是 rc3 到 final 之间的快照（[PEP 745](https://peps.python.org/pep-0745/)）。**文件名里的版本号别信**：3.6~3.11 带补丁号但多数不是最后一版，以「包内实际版本」为准。
 
 | 版本 | 中文版 A4 | 大小 | 出包日期 | TeX | 包内实际版本 | 官方最新 | 落后 |
-|-|-|-|-|-|-|-|-|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 3.6 | [3.6.15](https://docs.python.org/zh-cn/3.6/archives/python-3.6.15-docs-pdf-a4.zip) | 22.9 MB | 2021-09-06 | 2020 | 3.6.15 | 3.6.15 | — |
 | 3.7 | [3.7.13](https://docs.python.org/zh-cn/3.7/archives/python-3.7.13-docs-pdf-a4.zip) | 23.6 MB | 2022-03-17 | 2020 | 3.7.13 | 3.7.17 | 4 版 |
 | 3.8 | [3.8.20](https://docs.python.org/zh-cn/3.8/archives/python-3.8.20-docs-pdf-a4.zip) | 24.7 MB | 2024-12-10 | 2023 | 3.8.20 | 3.8.20 | — |
