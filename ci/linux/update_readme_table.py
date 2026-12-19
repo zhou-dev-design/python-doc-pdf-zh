@@ -66,7 +66,7 @@ PINNED = {
             "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.pdf?raw=true) "
             "| [RAR · 49.8 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
             "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.rar?raw=true) "
-            "| [更新日志 · 0.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
+            "| [3.10 0.9MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
             "/releases/download/changelogs/Python-3.10-changelog.pdf) |",
 }
 
@@ -165,6 +165,7 @@ def changelog_cell(assets: list[dict] | None, version: str) -> str | None:
     附件名两种形态：`Python-3.11-changelog-20261219.pdf`（每天重建，带日期）
     或 `Python-3.10-changelog.pdf`（冻结件，不带日期）。都按
     `Python-<版本>-changelog` 前缀匹配，取第一个（每版只有一本）。
+    显示文字为 `3.11 1.0MB` 这种紧凑格式（版本 + 大小）。
     读不到 release / 找不到该版本时返回 None，由调用方保留旧单元格。
     """
     if not assets:
@@ -176,7 +177,7 @@ def changelog_cell(assets: list[dict] | None, version: str) -> str | None:
     if not hit:
         return None
     mb = hit.get("size", 0) / 1048576
-    return f"[更新日志 · {mb:.1f} MB]({hit['browser_download_url']})"
+    return f"[{version} {mb:.1f}MB]({hit['browser_download_url']})"
 
 
 def main() -> int:
