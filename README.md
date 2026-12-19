@@ -23,8 +23,8 @@
 ## 各版本现状与下载
 
 <!-- BUILD-TABLE:BEGIN -->
-| 版本 | 小版本号 | PDF 构建时间 | 译文最后更新 | 合并册 PDF | 全部分册包 | 更新日志 |
-|-|-|-|-|-|-|-|
+| 版本 | 小版本号 | PDF 构建时间 | 译文最后更新 | 合并册 PDF | 全部分册包 (RAR) | 更新日志 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 3.10 | 3.10.22 | 2026-11-03 19:48 | 2026-10-19 14:32 | [36.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/blob/old/v3.10.22/Python-3.10.22-docs-20261103.pdf?raw=true) | [49.8 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/blob/old/v3.10.22/Python-3.10.22-docs-20261103.rar?raw=true) | [0.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/changelogs/Python-3.10-changelog.pdf) |
 | 3.11 | 3.11.18 | 2026-12-19 12:02 | 2026-11-08 20:37 | [38.6 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/v3.11.18/Python-3.11.18-docs-20261219.pdf) | [51.3 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/v3.11.18/Python-3.11.18-docs-20261219.rar) | [1.0 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/changelogs/Python-3.11-changelog-20261219.pdf) |
 | 3.12 | 3.12.16 | 2026-12-19 12:02 | 2026-12-18 23:46 | [41.6 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/v3.12.16/Python-3.12.16-docs-20261219.pdf) | [56.4 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/v3.12.16/Python-3.12.16-docs-20261219.rar) | [1.0 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh/releases/download/changelogs/Python-3.12-changelog-20261219.pdf) |
@@ -74,7 +74,7 @@
 | 3.15 | 10 | 29 | **39** | 新增 abi3t 迁移 |
 | ~~3.10~~ | 10 | 17 | ~~27~~ | 已 EOL，产物在 `old` |
 
-版本区间是**闭区间**（`distributing` 填 `max=3.10`、`builtins` 填 `min=3.13`），上游再删哪册只加一个 `max`。**上游改名**（如 3.14 起 `a-conceptual-overview-of-asyncio` → `asyncio`）登记两条 slug、共用同一个 0901 编号与目标文件名，靠互斥区间（旧 `max=3.13` / 新 `min=3.14`）保证任一版本只生效一个 —— 册数不变、跨版本文件名仍可逐册比对。改法：界面「分册配置…」可视化编辑，或改 `volumes.json` 后 `--tool name-map --check` 自检，`--tool volumes --verify` 联网核对。
+版本区间是**闭区间**（`distributing` 填 `max=3.10`、`builtins` 填 `min=3.13`），上游删册只加一个 `max`。**上游改名**（如 3.14 起 `a-conceptual-overview-of-asyncio` → `asyncio`）登记两条 slug、共用同一编号，靠互斥区间（旧 `max=3.13` / 新 `min=3.14`）保证任一版本只生效一个。改法：界面「分册配置…」可视化编辑，或改 `volumes.json` 后 `--tool name-map --check` 自检、`--tool volumes --verify` 联网核对。
 
 ## 本地怎么跑
 
