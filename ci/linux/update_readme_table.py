@@ -62,11 +62,11 @@ ORDER = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 #: 直链指向 `old` 分支（release 已删），`?raw=true` 让浏览器直接下载。
 PINNED = {
     "3.10": "| 3.10 | 3.10.22 | 2026-11-03 19:48 | 2026-10-19 14:32 "
-            "| [PDF · 36.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
+            "| [36.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
             "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.pdf?raw=true) "
-            "| [RAR · 49.8 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
+            "| [49.8 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
             "/blob/old/v3.10.22/Python-3.10.22-docs-20261103.rar?raw=true) "
-            "| [3.10 0.9MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
+            "| [0.9 MB](https://github.com/zhou-dev-design/python-doc-pdf-zh"
             "/releases/download/changelogs/Python-3.10-changelog.pdf) |",
 }
 
@@ -145,18 +145,36 @@ def fetch_assets(tag: str, token: str | None) -> list[dict] | None:
     return None
 
 
-def link_cell(asset: dict | None, label: str) -> str:
+def _strip_size(cell: str) -> str:
+    """把旧格式链接文字 `[PDF · 38.6 MB](url)` / `[3.11 1.0MB](url)`
+    规范成 `[38.6 MB](url)` —— 只留大小。用于「本轮 API 读不到、沿用旧行」
+    时也能把历史表格清洗成当前格式。非链接单元格（待发布/—）原样返回。"""
+    m = re.match(r"^\[([^\]]+)\](\(+.+\)+)$", cell.strip())
+    if not m:
+        return cell
+    label, url = m.group(1), m.group(2)
+    # 大小形如 38.6 MB / 1.0MB，取最后一段数字+单位
+    sm = re.search(r"(\d+\.\d+)\s*MB\s*$", label, re.I)
+    if not sm:
+        return cell
+    # 规整可能的多余括号（历史 bug 写过 `((url))`），保留一层
+    inner = url.strip("()")
+    return f"[{sm.group(1)} MB]({inner})"
+
+
+def link_cell(asset: dict | None) -> str:
+    """链接文字只显示文件大小（如 `38.6 MB`）；类型由表头列标题表达。"""
     if not asset:
         return "—"
     mb = asset.get("size", 0) / 1048576
-    return f"[{label} · {mb:.1f} MB]({asset['browser_download_url']})"
+    return f"[{mb:.1f} MB]({asset['browser_download_url']})"
 
 
 def link_cells(assets: list[dict]) -> tuple[str, str]:
     pdf = next((a for a in assets if a["name"].lower().endswith(".pdf")), None)
     arc = next((a for a in assets
                 if a["name"].lower().endswith((".rar", ".zip"))), None)
-    return link_cell(pdf, "PDF"), link_cell(arc, "RAR")
+    return link_cell(pdf), link_cell(arc)
 
 
 def changelog_cell(assets: list[dict] | None, version: str) -> str | None:
@@ -165,7 +183,7 @@ def changelog_cell(assets: list[dict] | None, version: str) -> str | None:
     附件名两种形态：`Python-3.11-changelog-20261219.pdf`（每天重建，带日期）
     或 `Python-3.10-changelog.pdf`（冻结件，不带日期）。都按
     `Python-<版本>-changelog` 前缀匹配，取第一个（每版只有一本）。
-    显示文字为 `3.11 1.0MB` 这种紧凑格式（版本 + 大小）。
+    显示文字只显示大小（如 `1.0 MB`），类型由表头列标题表达。
     读不到 release / 找不到该版本时返回 None，由调用方保留旧单元格。
     """
     if not assets:
@@ -177,7 +195,7 @@ def changelog_cell(assets: list[dict] | None, version: str) -> str | None:
     if not hit:
         return None
     mb = hit.get("size", 0) / 1048576
-    return f"[{version} {mb:.1f}MB]({hit['browser_download_url']})"
+    return f"[{mb:.1f} MB]({hit['browser_download_url']})"
 
 
 def main() -> int:
@@ -238,7 +256,9 @@ def main() -> int:
             # 本轮没构建 → 整行原样保留，但补齐第 7 列更新日志。
             if old:
                 base = old[:6] if len(old) >= 6 else old + ["—"] * (6 - len(old))
-                lines.append("| " + " | ".join(base + [ch_log or old_ch]) + " |")
+                # 沿用旧行时也把历史链接文字清洗成「只留大小」的新格式
+                base = [c if i < 4 else _strip_size(c) for i, c in enumerate(base)]
+                lines.append("| " + " | ".join(base + [ch_log or _strip_size(old_ch)]) + " |")
             else:
                 lines.append(f"| {v} | ? | — | — | 待发布 | 待发布 | {ch_log or '—'} |")
             continue
@@ -252,13 +272,13 @@ def main() -> int:
             old_full = old[1] if len(old) >= 2 else ""
             # 列位置固定：0=版本 1=小版本 2=构建 3=译文 4=PDF 5=RAR 6=更新日志
             if len(old) >= 6 and old_full == full:
-                pdf_cell, arc_cell = old[4], old[5]
+                pdf_cell, arc_cell = _strip_size(old[4]), _strip_size(old[5])
             else:
                 pdf_cell, arc_cell = "待发布", "待发布"
         else:
             print(f"  {full}：{len(assets)} 个附件")
             pdf_cell, arc_cell = link_cells(assets)
-        lines.append(f"| {v} | {full} | {po} | {zh} | {pdf_cell} | {arc_cell} | {ch_log or old_ch} |")
+        lines.append(f"| {v} | {full} | {po} | {zh} | {pdf_cell} | {arc_cell} | {ch_log or _strip_size(old_ch)} |")
 
     # ★ 硬约束：表头 2 行 + 每个版本 1 行。多一行就说明有旧小版本漏进来了。
     expect = len(HEAD) + len(ORDER)
