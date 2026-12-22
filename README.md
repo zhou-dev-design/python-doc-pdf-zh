@@ -132,36 +132,32 @@ sphinx-pdf/
 
 1. **按册拆成三四十个独立工程并不会更快**：约 61% 的工作量集中在「标准库」那一册，墙钟下限由它决定；按篇并行的 `-j` 才是对的切法。
 2. **跨册 `:ref:` 引用本来就是断的**（`Reference ... undefined`），分册编译的固有限制；合并册里 9~12 处 `??` 属正常，不是回归。
-3. **旧版本要用它自己的工具链**：各版本实际用的 Sphinx 见下表（官方 docs.python.org 的 zh-cn 构建值，源自 [docsbuild-scripts](https://github.com/python/docsbuild-scripts#sphinx-versions)）；≤3.12 一律读该分支的 `Doc/requirements.txt`，一刀切装最新版必失败。
+3. **旧版本要用它自己的工具链**：各版本实际用的 Sphinx 见下方「官方 PDF」表（docs.python.org 的 zh-cn 构建值，源自 [docsbuild-scripts](https://github.com/python/docsbuild-scripts#sphinx-versions)）；≤3.12 一律读该分支的 `Doc/requirements.txt`，一刀切装最新版必失败。
 4. **官方与本项目 CI 用同一套 TeX**：官方 PDF 的 Producer 是 `xdvipdfmx (20220710)`＝TL2023（戳里是编译日期，不是发行年），来自 PSF 规范机 Ubuntu 24.04 的 apt 包；本项目 CI 同样跑 24.04，引擎与字体同源。版式看 xdvipdfmx，不看 `xelatex --version` 自报的发行版标签。
 5. **不做 doctree 缓存**：`environment.pickle` 不会因 `.po` 更新而失效，复用就会出现「译文更新了、PDF 还是旧中文」的静默失败。
-
-各版本实际使用的 Sphinx（docs.python.org 上 zh-cn 构建值，取自 [docsbuild-scripts 的 Sphinx versions 表](https://github.com/python/docsbuild-scripts#sphinx-versions)）：
-
-| 版本 | 3.10 | 3.11 | 3.12 | 3.13 | 3.14 | 3.15 |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Sphinx | 3.4.3 | 7.2.6 | 8.2.3 | 8.2.3 | 8.2.3 | 8.2.3 |
 
 ---
 
 <details>
-<summary><b>附：官方 PDF（3.6 – 3.14，全部停在 2025-10，仅作版式参照）</b></summary>
+<summary><b>附：官方 PDF 与 Sphinx 版本（3.6 – 3.14，PDF 全部停在 2025-10，仅作版式参照）</b></summary>
 
-3.15 没有官方 PDF；3.13 / 3.14 停在 2025-10-02，3.14 那份是 rc3 到 final 之间的快照（[PEP 745](https://peps.python.org/pep-0745/)）。**文件名里的版本号别信**：3.6~3.11 带补丁号但多数不是最后一版，以「包内实际版本」为准。
+3.15 / 3.16 没有官方 PDF（3.15 官方只发英文站文档、站点模板与 3.14 同版式）；3.13 / 3.14 停在 2025-10-02，3.14 那份是 rc3 到 final 之间的快照（[PEP 745](https://peps.python.org/pep-0745/)）。**文件名里的版本号别信**：3.6~3.11 带补丁号但多数不是最后一版，以「包内实际版本」为准。
 
-| 版本 | 中文版 A4 | 大小 | 出包日期 | TeX | 包内实际版本 | 官方最新 | 落后 |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 3.6 | [3.6.15](https://docs.python.org/zh-cn/3.6/archives/python-3.6.15-docs-pdf-a4.zip) | 22.9 MB | 2021-09-06 | 2020 | 3.6.15 | 3.6.15 | — |
-| 3.7 | [3.7.13](https://docs.python.org/zh-cn/3.7/archives/python-3.7.13-docs-pdf-a4.zip) | 23.6 MB | 2022-03-17 | 2020 | 3.7.13 | 3.7.17 | 4 版 |
-| 3.8 | [3.8.20](https://docs.python.org/zh-cn/3.8/archives/python-3.8.20-docs-pdf-a4.zip) | 24.7 MB | 2024-12-10 | 2023 | 3.8.20 | 3.8.20 | — |
-| 3.9 | [3.9.24](https://docs.python.org/zh-cn/3.9/archives/python-3.9.24-docs-pdf-a4.zip) | 25.4 MB | 2025-10-17 | 2023 | 3.9.24 | 3.9.25 | 1 版 |
-| 3.10 | [3.10.19](https://docs.python.org/zh-cn/3.10/archives/python-3.10.19-docs-pdf-a4.zip) | 26.5 MB | 2025-10-16 | 2023 | 3.10.19 | 3.10.22 | 3 版 |
-| 3.11 | [3.11.14](https://docs.python.org/zh-cn/3.11/archives/python-3.11.14-docs-pdf-a4.zip) | 27.1 MB | 2025-10-16 | 2023 | 3.11.14 | 3.11.18 | 4 版 |
-| 3.12 | [3.12](https://docs.python.org/zh-cn/3.12/archives/python-3.12-docs-pdf-a4.zip) | 29.8 MB | 2025-09-30 | 2023 | 3.12.11 | 3.12.16 | 5 版 |
-| 3.13 | [3.13](https://docs.python.org/zh-cn/3.13/archives/python-3.13-docs-pdf-a4.zip) | 32.9 MB | 2025-10-02 | 2023 | 3.13.7 | 3.13.18 | 11 版 |
-| 3.14 | [3.14](https://docs.python.org/zh-cn/3.14/archives/python-3.14-docs-pdf-a4.zip) | 34.2 MB | 2025-10-02 | 2023 | 3.14.0rc3 | 3.14.11 | 12 版 |
+| 版本 | 中文版 A4 | 大小 | 出包日期 | TeX | Sphinx | 包内实际版本 | 官方最新 | 落后 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 3.6 | [3.6.15](https://docs.python.org/zh-cn/3.6/archives/python-3.6.15-docs-pdf-a4.zip) | 22.9 MB | 2021-09-06 | 2020 | 2.3.1 | 3.6.15 | 3.6.15 | — |
+| 3.7 | [3.7.13](https://docs.python.org/zh-cn/3.7/archives/python-3.7.13-docs-pdf-a4.zip) | 23.6 MB | 2022-03-17 | 2020 | 2.3.1 | 3.7.13 | 3.7.17 | 4 版 |
+| 3.8 | [3.8.20](https://docs.python.org/zh-cn/3.8/archives/python-3.8.20-docs-pdf-a4.zip) | 24.7 MB | 2024-12-10 | 2023 | 2.4.4 | 3.8.20 | 3.8.20 | — |
+| 3.9 | [3.9.24](https://docs.python.org/zh-cn/3.9/archives/python-3.9.24-docs-pdf-a4.zip) | 25.4 MB | 2025-10-17 | 2023 | 2.4.4 | 3.9.24 | 3.9.25 | 1 版 |
+| 3.10 | [3.10.19](https://docs.python.org/zh-cn/3.10/archives/python-3.10.19-docs-pdf-a4.zip) | 26.5 MB | 2025-10-16 | 2023 | 3.4.3 | 3.10.19 | 3.10.22 | 3 版 |
+| 3.11 | [3.11.14](https://docs.python.org/zh-cn/3.11/archives/python-3.11.14-docs-pdf-a4.zip) | 27.1 MB | 2025-10-16 | 2023 | 7.2.6 | 3.11.14 | 3.11.18 | 4 版 |
+| 3.12 | [3.12](https://docs.python.org/zh-cn/3.12/archives/python-3.12-docs-pdf-a4.zip) | 29.8 MB | 2025-09-30 | 2023 | 8.2.3 | 3.12.11 | 3.12.16 | 5 版 |
+| 3.13 | [3.13](https://docs.python.org/zh-cn/3.13/archives/python-3.13-docs-pdf-a4.zip) | 32.9 MB | 2025-10-02 | 2023 | 8.2.3 | 3.13.7 | 3.13.18 | 11 版 |
+| 3.14 | [3.14](https://docs.python.org/zh-cn/3.14/archives/python-3.14-docs-pdf-a4.zip) | 34.2 MB | 2025-10-02 | 2023 | 8.2.3 | 3.14.0rc3 | 3.14.11 | 12 版 |
 
-出包日期取自 CDN 的 `Last-Modified`（UTC，表内已换算）；「TeX」= `Producer` 的引擎所属发行版：3.6/3.7 是 `XeTeX 0.99998`，3.8 起 276 册全是 `xdvipdfmx (20220710)` = TL2023。查补丁版号认英文站（去掉路径里的 `zh-cn/`）或 [endoflife.date](https://endoflife.date/python)。
+**3.15 / 3.16 单独说明**：官方目前没有这两版的中文 PDF，但构建用的 Sphinx 都是 **8.2.3**（同 3.13/3.14；docs.python.org 的 zh-cn 构建值）。本项目对 3.13+ 装的是 `sphinx<9.0.0` —— 当前 PyPI 上满足该上界的最高版恰好就是 8.2.3，与官方一致；但这是**解出来的、不是钉死的**，将来若出 8.3（仍 `<9`）会自动升。≤3.12 则直接读各分支官方 `Doc/requirements.txt`，严格按官方 pin（含 docutils/jinja2）。
+
+出包日期取自 CDN 的 `Last-Modified`（UTC，表内已换算）；「TeX」= `Producer` 的引擎所属发行版：3.6/3.7 是 `XeTeX 0.99998`，3.8 起 276 册全是 `xdvipdfmx (20220710)` = TL2023；「Sphinx」= docs.python.org 上 zh-cn 的实际构建值（[docsbuild-scripts](https://github.com/python/docsbuild-scripts#sphinx-versions)），与本项目的工具链对照见上段。查补丁版号认英文站（去掉路径里的 `zh-cn/`）或 [endoflife.date](https://endoflife.date/python)。
 </details>
 
 ## 许可与致谢
