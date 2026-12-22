@@ -132,9 +132,15 @@ sphinx-pdf/
 
 1. **按册拆成三四十个独立工程并不会更快**：约 61% 的工作量集中在「标准库」那一册，墙钟下限由它决定；按篇并行的 `-j` 才是对的切法。
 2. **跨册 `:ref:` 引用本来就是断的**（`Reference ... undefined`），分册编译的固有限制；合并册里 9~12 处 `??` 属正常，不是回归。
-3. **旧版本要用它自己的工具链**：3.11 是 Sphinx 7.2、3.12 是 8.2，≤3.12 一律读该分支的 `Doc/requirements.txt`，一刀切装最新版必失败。
+3. **旧版本要用它自己的工具链**：各版本实际用的 Sphinx 见下表（官方 docs.python.org 的 zh-cn 构建值，源自 [docsbuild-scripts](https://github.com/python/docsbuild-scripts#sphinx-versions)）；≤3.12 一律读该分支的 `Doc/requirements.txt`，一刀切装最新版必失败。
 4. **官方与本项目 CI 用同一套 TeX**：官方 PDF 的 Producer 是 `xdvipdfmx (20220710)`＝TL2023（戳里是编译日期，不是发行年），来自 PSF 规范机 Ubuntu 24.04 的 apt 包；本项目 CI 同样跑 24.04，引擎与字体同源。版式看 xdvipdfmx，不看 `xelatex --version` 自报的发行版标签。
 5. **不做 doctree 缓存**：`environment.pickle` 不会因 `.po` 更新而失效，复用就会出现「译文更新了、PDF 还是旧中文」的静默失败。
+
+各版本实际使用的 Sphinx（docs.python.org 上 zh-cn 构建值，取自 [docsbuild-scripts 的 Sphinx versions 表](https://github.com/python/docsbuild-scripts#sphinx-versions)）：
+
+| 版本 | 3.10 | 3.11 | 3.12 | 3.13 | 3.14 | 3.15 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Sphinx | 3.4.3 | 7.2.6 | 8.2.3 | 8.2.3 | 8.2.3 | 8.2.3 |
 
 ---
 
@@ -160,4 +166,4 @@ sphinx-pdf/
 
 ## 许可与致谢
 
-内容来自 [CPython](https://github.com/python/cpython) 与 [python-docs-zh-cn](https://github.com/python/python-docs-zh-cn)（均为 PSF License），本仓库只做构建与排版。构建：[Sphinx](https://www.sphinx-doc.org/) + [python-docs-theme](https://github.com/python/python-docs-theme) + [TeX Live](https://www.tug.org/texlive/)；验收：[poppler](https://poppler.freedesktop.org/)。
+内容来自 [CPython](https://github.com/python/cpython) 与 [python-docs-zh-cn](https://github.com/python/python-docs-zh-cn)（均为 PSF License），本仓库只做构建与排版。构建：[Sphinx](https://www.sphinx-doc.org/) + [python-docs-theme](https://github.com/python/python-docs-theme) + [TeX Live](https://www.tug.org/texlive/)；验收：[poppler](https://poppler.freedesktop.org/)。构建流程与工具链版本参照官方 [docsbuild-scripts](https://github.com/python/docsbuild-scripts)。
