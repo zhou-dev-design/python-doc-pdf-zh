@@ -155,7 +155,7 @@ sphinx-pdf/
 | 3.13 | [3.13](https://docs.python.org/zh-cn/3.13/archives/python-3.13-docs-pdf-a4.zip) | 32.9 MB | 2025-10-02 | 2023 | 8.2.3 | 3.13.7 | 3.13.18 | 11 版 |
 | 3.14 | [3.14](https://docs.python.org/zh-cn/3.14/archives/python-3.14-docs-pdf-a4.zip) | 34.2 MB | 2025-10-02 | 2023 | 8.2.3 | 3.14.0rc3 | 3.14.11 | 12 版 |
 
-**3.15 / 3.16 单独说明**：官方目前没有这两版的中文 PDF，但构建用的 Sphinx 都是 **8.2.3**（同 3.13/3.14；docs.python.org 的 zh-cn 构建值）。本项目对 3.13+ 装的是 `sphinx<9.0.0` —— 当前 PyPI 上满足该上界的最高版恰好就是 8.2.3，与官方一致；但这是**解出来的、不是钉死的**，将来若出 8.3（仍 `<9`）会自动升。≤3.12 则直接读各分支官方 `Doc/requirements.txt`，严格按官方 pin（含 docutils/jinja2）。
+**3.15 / 3.16 单独说明**：官方目前没有这两版的中文 PDF，但构建用的 Sphinx 都是 **8.2.3**（同 3.13/3.14；docs.python.org 的 zh-cn 构建值）。本项目对 3.13+ 装的是 `sphinx<9.0.0`：PyPI 上虽有 8.3.0，但因 *Bad release* 被撤回（yanked），pip 默认跳过；9.x 又被该上界挡住 —— 所以实际能装到的最高稳定版就是 **8.2.3**，与官方一致且不会自动漂走（已用 pip 实际解析 + PyPI 元数据双重核实）。≤3.12 则直接读各分支官方 `Doc/requirements.txt`，严格按官方 pin（含 docutils/jinja2）。
 
 出包日期取自 CDN 的 `Last-Modified`（UTC，表内已换算）；「TeX」= `Producer` 的引擎所属发行版：3.6/3.7 是 `XeTeX 0.99998`，3.8 起 276 册全是 `xdvipdfmx (20220710)` = TL2023；「Sphinx」= docs.python.org 上 zh-cn 的实际构建值（[docsbuild-scripts](https://github.com/python/docsbuild-scripts#sphinx-versions)），与本项目的工具链对照见上段。查补丁版号认英文站（去掉路径里的 `zh-cn/`）或 [endoflife.date](https://endoflife.date/python)。
 </details>
