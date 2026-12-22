@@ -105,7 +105,7 @@ python -m venv venv
 | 版本 | 依赖来源 | 说明 |
 |-|-|-|
 | **3.10 / 3.11 / 3.12** | 用该分支自己的 `Doc/requirements.txt`（含 `-c constraints.txt`） | 官方 pin 得很死：3.10 = `sphinx==3.4.3`、3.11 = `~=7.2`、3.12 = `~=8.2`（3.10 已 EOL，仅作对照） |
-| 3.13 及以上 | 内置清单 `sphinx<9` + `python-docs-theme` + `pypdf` + `sphinxcontrib-svg2pdfconverter[CairoSVG]` | |
+| 3.13 及以上 | 内置清单 `sphinx==8.2.3`（钉死） + `python-docs-theme` + `pypdf` + `sphinxcontrib-svg2pdfconverter[CairoSVG]` | 曾写 `sphinx<9` 浮动约束，2026-12-22 改为钉死 |
 
 **不要对所有版本一刀切装最新 Sphinx**：拿 Sphinx 8 去编 3.10 的 `Doc/tools/extensions/*.py`
 必然报错（那是五年前的代码）。反过来，老版本的 `python-docs-theme` 也要用分支自己 pin 的

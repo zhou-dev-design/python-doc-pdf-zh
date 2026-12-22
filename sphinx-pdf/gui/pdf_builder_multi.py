@@ -162,7 +162,12 @@ ZH_SUBDIRS = [
 
 #: 步骤 4 的依赖（对齐 Doc/requirements.txt；blurb / sphinx-linklint 是 CI 用的，出 PDF 不需要）。
 PIP_PACKAGES = [
-    "sphinx<9.0.0",
+    # ★ 钉死（2026-12-22）：不用浮动的 `sphinx<9`。虽然当前 <9 恰好解出 8.2.3
+    #   （8.3.0 被 PyPI 以 Bad release yanked、9.x 超上界），但浮动约束随时可能
+    #   因镜像/新包变化而漂移。锁定到本工具全部排版补丁（列宽冻结、索引修复、
+    #   封面中文化）都已验证过的 8.2.3。官方站点 3.14/3.15 已升 9.1.1，但升 9
+    #   会改 LaTeX 版面、页数漂移，需重验 39 册 —— 与「避免出问题」相悖，暂不跟随。
+    "sphinx==8.2.3",
     "pygments>=2.21",
     "sphinx-notfound-page~=1.0.0",
     "sphinxext-opengraph~=0.13.0",
@@ -2439,13 +2444,14 @@ class Pipeline:
         """这一版要装什么 → `(pip 参数, 就绪判据的模块名)`。
 
         ★★ 为什么不能所有版本共用一份清单（2026-11-03 实测）★★
-        内置 `PIP_PACKAGES` 写的是 `sphinx<9.0.0`，装出来是 8.1.3。而官方各分支
-        `Doc/requirements.txt` 钉的版本天差地别：
+        内置 `PIP_PACKAGES` 钉死 `sphinx==8.2.3`（3.13+ 用；早期写 `sphinx<9`
+        浮动约束，曾解出 8.1.3）。而官方各分支 `Doc/requirements.txt` 钉的版本
+        天差地别：
 
             3.10 → sphinx==3.4.3（还钉了 docutils==0.17.1 / jinja2==3.0.3）
             3.11 → 见该分支 requirements.txt
             3.12 → sphinx~=8.2.0
-            3.13+ → 与内置清单相容（已跑通，不动）
+            3.13+ → 内置清单已钉 8.2.3（已跑通，不动）
 
         拿 Sphinx 8 去编 3.10 的 Doc，等于用五年后的工具链编五年前写的
         `Doc/tools/extensions/*.py` —— 步骤 6 必挂。所以 **3.12 及更早一律改用

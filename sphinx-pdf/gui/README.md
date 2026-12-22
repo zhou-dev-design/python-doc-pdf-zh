@@ -131,7 +131,7 @@ venv、PATH、LC_ALL、工作目录天然隔离；一个版本一个独立日志
 | 1 | `1/10` | 稀疏克隆 `Doc` + `Misc/NEWS.d` + `Include` + …；已有克隆则 fetch | Include 漏了 Sphinx 第一秒就崩 |
 | 2 | `2/10` | 准备中文翻译 `.po`（默认联网克隆对应分支） | 关掉联网又没填本地源 → 直接报错 |
 | 3 | `3/10` | 把 `.po` 按目录层级铺进 `Doc/locales/zh_CN/LC_MESSAGES`，并跑 `alias-po` | 不能写 `cp "$ZH"/library/*.po`（glob 会静默失败）；路径对不上时**整册英文且零报错** |
-| 4 | `4/10` | venv + 依赖；**≤3.12 用该分支自己的 `Doc/requirements.txt`** | 一刀切 `sphinx<9` 会让 3.10 装上 8.1.3（官方 pin 的是 3.4.3） |
+| 4 | `4/10` | venv + 依赖；**≤3.12 用该分支自己的 `Doc/requirements.txt`**；3.13+ 钉死 `sphinx==8.2.3` | 一刀切 Sphinx 会让 3.10 装错版本（官方 pin 3.4.3） |
 | 5 | `5/10` | 构建 HTML（验证主题/目录树/站内链接） | 别用 `make latex`（带 `--fail-on-warning`）；PDF 不依赖这步，关掉省 ~11 分钟 |
 | 6 | `6/10` | `sphinx -b latex`；按需补 SVG 转换器与 `gettext_compact` | 见「版本天花板」一节 |
 | 7 | `6b/10` | 封面标题中文化（`localize-titles`） | `--only 6b` 才跑；写 `--only 7` 其实是这一步 |

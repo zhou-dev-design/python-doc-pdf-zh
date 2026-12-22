@@ -155,7 +155,7 @@ sphinx-pdf/
 | 3.13 | [3.13](https://docs.python.org/zh-cn/3.13/archives/python-3.13-docs-pdf-a4.zip) | 32.9 MB | 2025-10-02 | 2023 | 8.2.3 | 3.13.7 | 3.13.18 | 11 版 |
 | 3.14 | [3.14](https://docs.python.org/zh-cn/3.14/archives/python-3.14-docs-pdf-a4.zip) | 34.2 MB | 2025-10-02 | 2023 | 8.2.3 | 3.14.0rc3 | 3.14.11 | 12 版 |
 
-**3.15 / 3.16**：无官方中文 PDF，Sphinx 同为 **8.2.3**。本项目 3.13+ 装 `sphinx<9`，实际最高稳定版即 8.2.3（8.3.0 已 yanked、9.x 超上界），与官方一致；≤3.12 直接读官方 `Doc/requirements.txt` 严格 pin。
+**3.15 / 3.16**：无官方中文 PDF。本项目 3.13+ 把 Sphinx **钉死在 8.2.3**（排版补丁均在此版验证过；官方站点 3.14/3.15 已升 9.1.1，升 9 会改版面、需重验 39 册，暂不跟随）；≤3.12 直接读官方 `Doc/requirements.txt` 严格 pin。
 
 出包日期取自 CDN 的 `Last-Modified`（UTC，表内已换算）；「TeX」= `Producer` 的引擎所属发行版：3.6/3.7 是 `XeTeX 0.99998`，3.8 起 276 册全是 `xdvipdfmx (20220710)` = TL2023；「Sphinx」= docs.python.org 上 zh-cn 的实际构建值（[docsbuild-scripts](https://github.com/python/docsbuild-scripts#sphinx-versions)），与本项目的工具链对照见上段。查补丁版号认英文站（去掉路径里的 `zh-cn/`）或 [endoflife.date](https://endoflife.date/python)。
 </details>
