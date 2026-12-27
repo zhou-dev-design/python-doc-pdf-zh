@@ -119,7 +119,7 @@ def mirror_url(mirror: str, repo: str, branch: str, path: str) -> str:
     return pre + url if pre else url
 
 
-def http_get(url: str, timeout: int = 60) -> bytes:
+def http_get(url: str, timeout: int = 60, retries: int = 1) -> bytes:
     headers = {"User-Agent": "whatsnew-studio/1.0"}
     # ★ 副本新增：api.github.com 匿名额度只有 60 次/小时，而 GitHub 托管 runner
     #   的出口 IP 是共享的 —— 五个 job 一起跑必然 403（2026-11-23 实测：
@@ -130,8 +130,21 @@ def http_get(url: str, timeout: int = 60) -> bytes:
     if _tok and url.startswith("https://api.github.com/"):
         headers["Authorization"] = "Bearer " + _tok
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    last = None
+    for i in range(max(1, retries)):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            # 404 是「该分支没有这个文件」，重试无意义；其余（429/5xx）退避重试。
+            if e.code == 404:
+                raise
+            last = e
+        except Exception as e:
+            last = e
+        if i + 1 < retries:
+            time.sleep(1.5 * (i + 1))
+    raise last
 
 
 def probe_mirrors(order: list[str]) -> list[str]:
@@ -188,21 +201,25 @@ def zh_po_paths(branch: str, version: str | None = None) -> list[str]:
 
 
 def download_all(items: list[tuple[str, str, str, pathlib.Path]],
-                 mirrors: list[str], workers: int = 10, progress: bool = True):
-    """(repo, branch, relpath, dest_root) —— 并发下载，失败逐个切镜像。
+                 mirrors: list[str], workers: int = 5, progress: bool = True):
+    """(repo, branch, relpath, dest_root) —— 并发下载，失败逐个切镜像并退避重试。
 
-    404 视为「该分支不存在此文件」（例如 3.11 分支没有 3.15.po），不算失败。
+    404 视为「该分支不存在此文件」（例如 3.11 分支没有 3.15.po），不算网络失败；
+    其它错误（429/5xx/连接断）每个镜像内重试 3 次，避免五个 job 同时打 raw
+    造成大面积瞬时失败（2026-12-25 / 12-27 连续两次，单轮失败 87~189 个文件）。
     """
     total = len(items)
     done = [0]
-    failed, missing, cached = [], [], []
+    failed, net_failed, cached = [], [], []
 
     def one(item):
         repo, branch, rel, dest_root = item
         dst = dest_root / rel
+        saw_404 = False
         for m in mirrors:
             try:
-                data = http_get(mirror_url(m, repo, branch, rel), timeout=90)
+                data = http_get(mirror_url(m, repo, branch, rel),
+                                timeout=90, retries=3)
                 if not data:
                     raise ValueError("空响应")
                 dst.parent.mkdir(parents=True, exist_ok=True)
@@ -210,31 +227,35 @@ def download_all(items: list[tuple[str, str, str, pathlib.Path]],
                 return rel, "ok"
             except urllib.error.HTTPError as e:
                 if e.code == 404:
-                    continue          # 换镜像确认，仍 404 才算不存在
+                    saw_404 = True     # 换镜像确认，仍 404 才算不存在
                 continue
             except Exception:
                 continue
         if dst.is_file() and dst.stat().st_size > 0:
             return rel, "cached"      # 网络失败时用上次下载的副本兜底
-        return rel, "missing"
+        return rel, ("missing" if saw_404 else "netfail")
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
         for rel, status in ex.map(one, items):
             done[0] += 1
             if status == "cached":
                 cached.append(rel)
+            elif status == "netfail":
+                net_failed.append(rel)
             elif status == "missing":
-                # 判定：所有镜像都 404 → 该分支不含此文件；否则是网络失败
                 failed.append(rel)
             if progress and (done[0] % 25 == 0 or done[0] == total):
                 emit("PCT", str(5 + int(done[0] / total * 20)))
                 log("  下载进度 %d/%d" % (done[0], total))
     if cached:
         log("  [提示] %d 个文件用本地旧副本兜底" % len(cached))
+    if net_failed:
+        log("  [警告] %d 个文件网络下载失败（非 404）：%s"
+            % (len(net_failed), [pathlib.Path(x).name for x in net_failed[:6]]))
     if failed:
-        log("  [提示] %d 个文件在该分支不存在或下载失败：%s"
+        log("  [提示] %d 个文件在该分支不存在：%s"
             % (len(failed), [pathlib.Path(x).name for x in failed[:6]]))
-    return len(failed)
+    return len(failed) + len(net_failed)
 
 
 # ---------------------------------------------------------------- 构建
@@ -936,12 +957,17 @@ def build(cfg):
         # 下载器把「该分支没有这个文件」和「网络失败」都算进 fails，不能一律失败；
         # 但骨架文件缺了必然编不出来，早点报「下载不完整」，别拖到 Sphinx 才报
         # FileNotFoundError: conf.py（那种报错看不出是没下全）。
-        lost = [p.name for p in (doc / "conf.py", doc / "tools" / "extensions")
-                if not p.exists()]
+        # ★ 也必须查 blurb 判据的根三件套（README.rst / LICENSE / Include/Python.h）：
+        #   缺了它们 blurb 会报误导性的 "You're not inside a CPython repo right now!"，
+        #   看不出是下载不全（2026-12-25 / 12-27 实测）。
+        must = (root / "README.rst", root / "LICENSE", root / "Include" / "Python.h",
+                doc / "conf.py", doc / "tools" / "extensions")
+        lost = [str(p.relative_to(root)) for p in must if not p.exists()]
         if lost or not any((doc / "tools" / "extensions").glob("*.py")):
             raise RuntimeError(
-                "下载不完整：缺 %s（失败 %d 个文件）。换个 --mirror 重跑即可，"
-                "已下好的文件会复用。" % (lost or ["tools/extensions/*.py"], fails))
+                "下载不完整：缺 %s（失败 %d 个文件）。重跑即可，已下好的文件会复用；"
+                "若 CI 持续失败，给 --mirror 加备用镜像。"
+                % (lost or ["tools/extensions/*.py"], fails))
         emit("PCT", "26")
 
     step("生成变更日志数据", 27)

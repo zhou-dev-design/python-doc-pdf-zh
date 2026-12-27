@@ -1173,13 +1173,23 @@ jobs:
           # ★ 直接调它的 CLI，不再包一层脚本：版式固定为 toc-depth 3 / 书签 5 /
           #   连续排版 / 页脚只页码 / tight，就是成品册的样子。
           # ★ --mirror 直连：runner 在 GitHub 内网，raw 实测 0.16s，不该走第三方镜像。
-          if ! python ci/changelogs/builder.py \
-                 --version "$V" --mode changelog \
-                 --outdir changelog-out --workdir changelog-work \
-                 --mirror 直连; then
-            echo "::error::Python $V 完整更新日志构建失败（看上面的 @@FAIL@@ 行）"
-            exit 1
-          fi
+          # ★ 自动重试（2026-12-25/27 连续出现五个 job 同时打 raw 导致 87~189 个
+          #   文件瞬时下载失败）：每次退避 15s/30s 再试，已下好的文件会复用。
+          MAX_TRY=3
+          for attempt in $(seq 1 "$MAX_TRY"); do
+            if python ci/changelogs/builder.py \
+                   --version "$V" --mode changelog \
+                   --outdir changelog-out --workdir changelog-work \
+                   --mirror 直连; then
+              break
+            fi
+            if [ "$attempt" -eq "$MAX_TRY" ]; then
+              echo "::error::Python $V 完整更新日志构建失败（重试 $MAX_TRY 次仍失败，看上面的 @@FAIL@@ 行）"
+              exit 1
+            fi
+            echo "::warning::Python $V 第 $attempt 次构建失败，等待 $((attempt * 15)) 秒后重试"
+            sleep $((attempt * 15))
+          done
           SRC="changelog-out/Python $V 完整更新日志.pdf"
           [ -f "$SRC" ] || { echo "::error::构建返回成功但没有 $SRC"; exit 1; }
           # 发布用的 ASCII 名（GitHub 附件名会把中文换成点号）
